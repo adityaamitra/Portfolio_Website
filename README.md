@@ -31,7 +31,7 @@ portfolio/
 
 ## Sections
 
-About · Experience · Projects · Skills · Resume · References · Contact
+Home · About · Experience · Skills · Projects · References · Contact
 
 ## Editing projects
 
@@ -63,6 +63,13 @@ Each entry in `data/projects.json` supports:
 
 Cards render in `order`. `demo`, `demoLabel`, `screenshots` and `caseStudy` can be
 `null` or omitted, and the card degrades to repo link only.
+
+**Card art:** a project with `screenshots` shows the first one. Everything else falls
+back to a hand-written mini terminal from the `VISUALS` map in `index.html`, keyed by
+project id, so the grid never shows an empty frame. A screenshot that fails to load
+swaps itself for a terminal too. Cards show the first two `metrics`, clamp the
+description to four lines and cap tags at five, so a row stays level. The case study
+modal shows all of them.
 
 **Copy rule:** no em dashes and no semicolons anywhere in site copy.
 
@@ -150,8 +157,10 @@ Static site — deploys as-is on Vercel, Netlify, or GitHub Pages.
 ## Design
 
 - **Fonts:** Space Grotesk (display) + Inter (body) + JetBrains Mono (labels, tags)
-- **Palette:** `#0a0a14` background, violet `#8b5cf6` / cyan `#22d3ee` accents
-- Dark only — there's no light theme at the moment.
+- **Palette:** `#070712` background, indigo `#6366f1` to violet `#7c5cfc` accents, cyan `#22d3ee` for terminal output
+- **Layout:** fixed nav with a centred link row and a Hire me pill, split hero with a violet disc and a floating code card, centred section headers with a short gradient rule, stat tiles, skill bars, a 3-up project grid with numbered cards, quote cards, and a 3-column contact band.
+- Skill bars carry no percentages on purpose. The `core` badge marks the day-to-day stack instead, since a self-assigned "Python 90%" means nothing to a reader.
+- Dark only. There's no light theme at the moment.
 
 ## Contact
 
