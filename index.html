@@ -324,34 +324,19 @@ section { padding: 5.5rem 0; position: relative; }
 .hero { position: relative; min-height: 0; display: flex; align-items: center; padding: 8rem 0 0; overflow: hidden; }
 
 .scene { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
-/* The gradient is the floor, not decoration: it is what shows if the photograph is
-   slow or fails, and it is already close to the photograph's own colours. */
+/* No photograph here: two soft lights over a deep gradient, so the framed portrait
+   is the only thing in the hero competing for attention. */
 .scene::before {
   content: ''; position: absolute; inset: 0;
   background:
-    radial-gradient(ellipse 46% 30% at 74% 58%, rgba(147, 197, 253, .4), transparent 64%),
-    linear-gradient(177deg, #0a2748 0%, #15406e 34%, #1c558c 52%, #12355a 70%, var(--bg) 100%);
+    radial-gradient(ellipse 54% 42% at 76% 22%, rgba(47, 127, 255, .26), transparent 66%),
+    radial-gradient(ellipse 46% 36% at 16% 74%, rgba(56, 189, 248, .1), transparent 70%),
+    linear-gradient(168deg, #0d2446 0%, #0b1c33 44%, var(--bg) 80%);
 }
-.scene-photo {
-  position: absolute; inset: 0; width: 100%; height: 100%;
-  object-fit: cover; object-position: 50% 24%;
-  /* shot in full midday sun, which is nowhere near the palette, so it is pulled
-     down hard. The scrim alone could not do this without crushing the portrait. */
-  filter: brightness(.54) saturate(.58) contrast(1.06);
-  /* the base dissolves into the page so there is no seam above the next section */
-  -webkit-mask-image: linear-gradient(#000 72%, rgba(0, 0, 0, .55) 88%, transparent 100%);
-  mask-image: linear-gradient(#000 72%, rgba(0, 0, 0, .55) 88%, transparent 100%);
-}
-/* keeps the headline readable without flattening the scene on the right */
-.scrim {
-  position: absolute; inset: 0;
-  background:
-    /* the nav is transparent until you scroll, so the sky under it has to come down */
-    linear-gradient(rgba(9, 20, 34, .7) 0%, rgba(9, 20, 34, .18) 9%, transparent 16%),
-    linear-gradient(98deg, rgba(9, 20, 34, .92) 0%, rgba(9, 20, 34, .8) 26%, rgba(9, 20, 34, .4) 50%, rgba(9, 20, 34, .12) 72%, rgba(9, 20, 34, .04) 100%),
-    /* the facade carries on below his feet, so the base goes dark and he stands on
-       that rather than halfway up a wall */
-    linear-gradient(transparent 52%, rgba(9, 20, 34, .46) 74%, rgba(9, 20, 34, .9) 90%, var(--bg) 100%);
+/* settles the base into the page so there is no edge above the next section */
+.scene::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(transparent 58%, rgba(9, 20, 34, .55) 84%, var(--bg) 100%);
 }
 
 .hero-grid { position: relative; z-index: 3; display: grid; grid-template-columns: 1.05fr .95fr; gap: 1.5rem; align-items: center; width: 100%; }
@@ -378,35 +363,30 @@ section { padding: 5.5rem 0; position: relative; }
 .type-caret { display: inline-block; width: 3px; height: .9em; background: var(--blue-soft); margin-left: 3px; vertical-align: -.08em; animation: blink 1.1s steps(2) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
 
-/* the portrait is blended into the scene rather than cut out of it */
-.hero-photo {
-  position: relative; align-self: end; justify-self: center; width: 100%; max-width: 430px;
-  /* The portrait keeps its own background, so it is framed rather than blended. An arch
-     makes that a decision instead of a crop, and the linear mask dissolves the base into
-     the scene so the frame does not sit on the facade as a hard block. The mask is on the
-     wrapper, which cuts the rim and the light spill below to the same shape. */
-  border-radius: 215px 215px 20px 20px;
-  -webkit-mask-image: linear-gradient(#000 68%, rgba(0, 0, 0, .55) 88%, transparent 100%);
-  mask-image: linear-gradient(#000 68%, rgba(0, 0, 0, .55) 88%, transparent 100%);
+.hero-photo { position: relative; align-self: center; justify-self: center; width: 100%; max-width: 400px; }
+/* a light travelling around the edge, which is what the frame always was */
+@property --ang { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.hero-photo::before {
+  content: ''; position: absolute; inset: -1px; border-radius: 24px; padding: 1px;
+  background: conic-gradient(from var(--ang), transparent, var(--blue) 18%, var(--cyan) 32%, transparent 52%, transparent);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: spin-ang 9s linear infinite;
+  pointer-events: none; z-index: 1;
 }
 .hero-photo img {
-  /* The frame is bottom-aligned, so its height is what sets where the arch starts.
-     Kept short enough that the arch clears the lettering behind it. */
-  width: 100%; height: clamp(360px, 42vw, 496px);
-  object-fit: cover; object-position: 50% 2%;
-  filter: saturate(1.05) contrast(1.04);
-  border-radius: inherit;
+  display: block; width: 100%; height: auto; border-radius: 24px;
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .55), 0 0 70px rgba(47, 127, 255, .16);
+  animation: float 7s ease-in-out infinite alternate;
+  transition: box-shadow .45s ease, filter .45s ease;
 }
-/* a hairline rim so the arch reads as a frame, not a crop */
-.hero-photo::before {
-  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-  box-shadow: inset 0 0 0 1px rgba(147, 197, 253, .26);
+.hero-photo:hover img {
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .55), 0 0 90px rgba(47, 127, 255, .3);
+  filter: saturate(1.06);
 }
-/* a touch of the scene's light spilling back over the portrait */
-.hero-photo::after {
-  content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
-  background: linear-gradient(195deg, rgba(99, 164, 255, .14), transparent 46%);
-}
+@keyframes float { to { transform: translateY(-12px); } }
+@keyframes spin-ang { to { --ang: 360deg; } }
 
 /* trusted-by strip */
 .trusted { position: relative; z-index: 3; margin-top: 1rem; padding-bottom: 3rem; }
@@ -732,8 +712,7 @@ kbd { font-family: var(--mono); font-size: .72rem; background: rgba(255,255,255,
 /* ============ Responsive ============ */
 @media (max-width: 1080px) {
   .hero-grid { grid-template-columns: 1fr; gap: 1rem; }
-  .hero-photo { order: -1; max-width: 300px; justify-self: center; }
-  .hero-photo img { height: clamp(260px, 42vw, 340px); }
+  .hero-photo { order: -1; max-width: 280px; justify-self: center; }
   .hero { min-height: 0; padding: 7.5rem 0 0; }
   .about-grid { grid-template-columns: 1fr; gap: 2.6rem; }
   .build-grid { grid-template-columns: repeat(2, 1fr); }
@@ -763,18 +742,6 @@ kbd { font-family: var(--mono); font-size: .72rem; background: rgba(255,255,255,
   .btn { padding: .76rem 1.2rem; font-size: .89rem; }
   .shots .shot img { height: 220px; }
   body > footer .wrap { justify-content: flex-start; }
-  /* A narrow screen shows a quarter of the frame, which turns the lettering into
-     stray capitals. The crop fits vertically here, so object-position has nothing to
-     move: the layer is grown past the container instead and the lettering falls out
-     of frame, leaving the window bays. */
-  .scene-photo { height: 150%; top: -42%; object-position: 50% 50%; }
-  /* stacked, the copy sits over the lake rather than beside it, so the scrim has to
-     darken downward instead of sideways */
-  .scrim {
-    background:
-      linear-gradient(rgba(9, 20, 34, .7) 0%, rgba(9, 20, 34, .18) 9%, transparent 16%),
-      linear-gradient(transparent 12%, rgba(9, 20, 34, .66) 32%, rgba(9, 20, 34, .96) 52%, var(--bg) 100%);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -842,13 +809,7 @@ kbd { font-family: var(--mono); font-size: .72rem; background: rgba(255,255,255,
 </nav>
 
 <header class="hero" id="top">
-  <!-- The facade of Ell Hall, cropped out of the same frame as the portrait above the
-       point where he stands, so the two layers share one light. -->
-  <div class="scene" aria-hidden="true">
-    <img class="scene-photo" src="/images/hero-scene.webp" alt="" width="1500" height="873"
-         fetchpriority="high" decoding="async">
-    <div class="scrim"></div>
-  </div>
+  <div class="scene" aria-hidden="true"></div>
 
   <div class="wrap">
     <div class="hero-grid">
@@ -870,7 +831,7 @@ kbd { font-family: var(--mono); font-size: .72rem; background: rgba(255,255,255,
       </div>
 
       <div class="hero-photo" data-hero="6">
-        <img src="/images/aditya.jpg" alt="Aditya Mitra, standing, in a navy suit and tie" width="859" height="1290" fetchpriority="high" />
+        <img src="/images/aditya.jpg" alt="Aditya Mitra in a navy suit, sitting on stone steps" width="724" height="1086" fetchpriority="high" />
       </div>
     </div>
 

@@ -14,9 +14,9 @@ A fast, dependency-free personal portfolio built with vanilla HTML, CSS, and Jav
 - **Motion** — hero name rises letter by letter, section titles decode out of scrambled glyphs, project terminals type themselves out on scroll, the experience timeline draws itself as you read, plus card spotlights, button shine/ripple, and a spark burst on "copy email". Every one of these is disabled under `prefers-reduced-motion`.
 - **Accessibility** — AA contrast throughout, focus-trapped overlays with focus restore, visible focus rings, 44px touch targets, skip link.
 - **SEO ready** — Open Graph tags and JSON-LD `Person` schema.
-- **A photographed hero scene** — the facade of Ell Hall, with its own photograph of me
-  framed in an arch in front of it. A CSS gradient close to the photo's colours sits under
-  the facade, so a slow or failed load still looks deliberate.
+- **A hero that costs one image** — the portrait sits in a rounded gradient frame over a
+  deep CSS gradient with two soft lights in it. No background photograph, so the only thing
+  the hero downloads is the portrait itself.
 - **Fully static** — no build step, no framework, no dependencies beyond Google Fonts.
 
 ## Structure
@@ -25,7 +25,7 @@ A fast, dependency-free personal portfolio built with vanilla HTML, CSS, and Jav
 portfolio/
 ├── index.html               # Entire site (HTML + CSS + JS)
 ├── data/projects.json       # Project data + case-study content
-├── images/                  # Hero portrait + facade plate + project screenshots
+├── images/                  # Hero portrait + project screenshots
 ├── Aditya_Mitra_Resume.pdf  # Resume served by the site
 ├── 404.html
 ├── robots.txt, sitemap.xml
@@ -163,27 +163,18 @@ Static site — deploys as-is on Vercel, Netlify, or GitHub Pages.
 ## Design
 
 - **Fonts:** Space Grotesk (display) + Inter (body) + JetBrains Mono (labels, tags)
-- **Hero scene:** `images/hero-scene.webp` is the facade of Ell Hall, taken from a photo of
-  me standing in front of it with my own figure cloned over from three window bays to the
-  left. The building is periodic, so the clone lines up, and it stops below the lettering
-  and the flag because neither of those repeats. It is pulled down hard in CSS, since it was
-  shot in full midday sun and nowhere near the palette.
-- **Portrait:** `images/aditya.jpg` keeps its own background, so it is framed rather than
-  blended into the facade. The arch makes that a decision instead of a crop, a linear mask
-  dissolves its base into the scene, and a hairline rim finishes the edge. The frame is
-  bottom-aligned, so the image height is what sets where the arch starts: it is kept short
-  enough to clear the lettering behind it. The same file serves Open Graph and the JSON-LD
-  schema.
-- The `.scrim` darkens leftward on wide screens and downward on narrow ones, since the copy
-  sits beside the photo in one case and on top of it in the other. On narrow screens the
-  scene layer is also grown past its container, because the crop fits vertically there and
-  the lettering would otherwise be sliced into stray capitals.
+- **Hero scene:** no photograph. Two soft radial lights over a deep linear gradient, so the
+  framed portrait is the only thing competing for attention. A second layer settles the base
+  into the page so there is no edge above the next section.
+- **Portrait:** `images/aditya.jpg` in a 24px rounded frame with a 1px gradient border, drawn
+  with `mask-composite` so the border is a gradient rather than a colour. A conic gradient
+  travels around it, and the photo floats on a slow alternate loop. Both stop under
+  `prefers-reduced-motion`. The same file serves Open Graph and the JSON-LD schema.
 - **Palette:** `#091422` background, blue `#2f7fff` to cyan `#38bdf8` accents, `#63a4ff` for
   links and terminal output. One blue family runs through the nav, the hero scene, the skyline
   above the footer and the two canvas easter eggs, so nothing reads as borrowed from elsewhere.
-- **Layout:** fixed nav with a centred link row and a Hire me pill, a hero that sits inside a
-  drawn evening landscape with the portrait masked into it, a strip of where I've worked and
-  studied, a scrolling marquee of the stack, a two-column About with a facts card, a 4-up
+- **Layout:** fixed nav with a centred link row and a Hire me pill, a split hero with the
+  framed portrait on the right, a strip of where I've worked and studied, a scrolling marquee of the stack, a two-column About with a facts card, a 4-up
   "What I build" row, a timeline whose rail fills as you read, skill bars, a 3-up project grid
   with numbered cards, quote cards, and a closing band with a city skyline under the call to
   action.
