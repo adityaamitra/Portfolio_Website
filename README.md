@@ -26,7 +26,7 @@ A fast, dependency-free personal portfolio built with vanilla HTML, CSS, and Jav
 portfolio/
 ├── index.html               # Entire site (HTML + CSS + JS)
 ├── data/projects.json       # Project data + case-study content
-├── images/                  # Hero photo + project screenshots
+├── images/                  # Hero photo (full + cut-out) + project screenshots
 ├── Aditya_Mitra_Resume.pdf  # Resume served by the site
 ├── 404.html
 ├── robots.txt, sitemap.xml
@@ -164,9 +164,12 @@ Static site — deploys as-is on Vercel, Netlify, or GitHub Pages.
 ## Design
 
 - **Fonts:** Space Grotesk (display) + Inter (body) + JetBrains Mono (labels, tags)
-- **Portrait:** the hero photo fills its frame corner to corner, so a soft vignette would
-  only wash it out. It sits in an arch instead, with a linear mask dissolving the base into
-  the water, which keeps the subject sharp and makes the shape read as deliberate.
+- **Portrait:** `images/aditya-cutout.webp` is a cut-out with a real alpha channel, made by
+  running the original through Vision's foreground-instance mask, so there is no frame to
+  blend and he stands in the scene. The only mask on it is a short fade at the base, since
+  the photo stops at his shins. `drop-shadow` follows the alpha, so the light falls off his
+  actual edge rather than off a rectangle. `images/aditya.jpg` keeps the full photo, with
+  its background, for Open Graph and the JSON-LD schema.
 - **Palette:** `#091422` background, blue `#2f7fff` to cyan `#38bdf8` accents, `#63a4ff` for
   links and terminal output. One blue family runs through the nav, the hero scene, the skyline
   above the footer and the two canvas easter eggs, so nothing reads as borrowed from elsewhere.
