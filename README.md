@@ -14,10 +14,10 @@ A fast, dependency-free personal portfolio built with vanilla HTML, CSS, and Jav
 - **Motion** — hero name rises letter by letter, section titles decode out of scrambled glyphs, project terminals type themselves out on scroll, the experience timeline draws itself as you read, plus card spotlights, button shine/ripple, and a spark burst on "copy email". Every one of these is disabled under `prefers-reduced-motion`.
 - **Accessibility** — AA contrast throughout, focus-trapped overlays with focus restore, visible focus rings, 44px touch targets, skip link.
 - **SEO ready** — Open Graph tags and JSON-LD `Person` schema.
-- **A photographed hero scene** — a blue-hour shot of Crater Lake sits behind a cut-out of
-  me, so the ridge falls behind my shoulder the way it does in the reference. Both images are
-  WebP and come to 162KB together. A CSS gradient close to the photo's own colours sits under
-  it, so a slow or failed load still looks deliberate.
+- **A photographed hero scene** — the facade of Ell Hall sits behind a cut-out of me, both
+  taken from the same frame, so the two layers share one light. Both are WebP and come to
+  160KB together. A CSS gradient close to the photo's own colours sits under them, so a slow
+  or failed load still looks deliberate.
 - **Fully static** — no build step, no framework, no dependencies beyond Google Fonts.
 
 ## Structure
@@ -164,17 +164,23 @@ Static site — deploys as-is on Vercel, Netlify, or GitHub Pages.
 ## Design
 
 - **Fonts:** Space Grotesk (display) + Inter (body) + JetBrains Mono (labels, tags)
-- **Hero scene:** `images/hero-scene.webp` is a photograph, flipped horizontally so the ridge
-  falls behind the portrait on the right and the still water behind the headline on the left,
-  and desaturated in CSS because the frame keeps a band of sunset magenta that fights the blue.
-  The `.scrim` over it darkens leftward on wide screens and downward on narrow ones, since the
-  copy sits beside the photo in one case and on top of it in the other.
-- **Portrait:** `images/aditya-cutout.webp` is a cut-out with a real alpha channel, made by
-  running the original through Vision's foreground-instance mask, so there is no frame to
-  blend and he stands in the scene. The only mask on it is a short fade at the base, since
-  the photo stops at his shins. `drop-shadow` follows the alpha, so the light falls off his
-  actual edge rather than off a rectangle. `images/aditya.jpg` keeps the full photo, with
-  its background, for Open Graph and the JSON-LD schema.
+- **Hero scene:** both layers come out of one photograph, which is why the light matches.
+  `images/aditya-cutout.webp` is a cut-out with a real alpha channel, made by running the
+  original through Vision's foreground-instance mask. `images/hero-scene.webp` is the facade
+  behind him, with his original position cloned over from three window bays to the left: the
+  building is periodic, so the clone lines up, and it stops below the lettering and the flag
+  because neither of those repeats. Without that plate there is no ground under him and he
+  reads as floating.
+- The portrait is lit as shot and carries a `drop-shadow`, which follows the alpha so the
+  light falls off his actual edge rather than off a rectangle, plus a small elliptical
+  contact shadow at his shoes. The facade behind is pulled down hard in CSS, because it was
+  shot in full midday sun and the scrim alone could not reconcile that without crushing him.
+- The `.scrim` darkens leftward on wide screens and downward on narrow ones, since the copy
+  sits beside the photo in one case and on top of it in the other. On narrow screens the
+  scene layer is also grown past its container, because the crop fits vertically there and
+  the lettering would otherwise be sliced into stray capitals.
+- `images/aditya.jpg` keeps the full frame, background and all, for Open Graph and the
+  JSON-LD schema, where a transparent cut-out would sit on whatever a link preview paints.
 - **Palette:** `#091422` background, blue `#2f7fff` to cyan `#38bdf8` accents, `#63a4ff` for
   links and terminal output. One blue family runs through the nav, the hero scene, the skyline
   above the footer and the two canvas easter eggs, so nothing reads as borrowed from elsewhere.
@@ -190,12 +196,6 @@ Static site — deploys as-is on Vercel, Netlify, or GitHub Pages.
   actually been. A row of company logos I have no connection to would read as a credential
   claim, so there isn't one.
 - Dark only. There's no light theme at the moment.
-
-## Credits
-
-- Hero background: [Crater Lake at blue hour](https://unsplash.com/photos/mountain-near-body-of-water-over-the-horizon-eklcTOJExBA)
-  by Frank Marcheski on Unsplash, used under the
-  [Unsplash License](https://unsplash.com/license). Flipped and desaturated.
 
 ## Contact
 

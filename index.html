@@ -334,10 +334,10 @@ section { padding: 5.5rem 0; position: relative; }
 }
 .scene-photo {
   position: absolute; inset: 0; width: 100%; height: 100%;
-  object-fit: cover; object-position: 50% 42%;
-  /* the frame keeps a band of sunset magenta that fights the blue, so pull the
-     saturation back rather than hue-shifting the whole photograph */
-  filter: saturate(.8) contrast(1.04);
+  object-fit: cover; object-position: 50% 24%;
+  /* shot in full midday sun, which is nowhere near the palette, so it is pulled
+     down hard. The scrim alone could not do this without crushing the portrait. */
+  filter: brightness(.54) saturate(.58) contrast(1.06);
   /* the base dissolves into the page so there is no seam above the next section */
   -webkit-mask-image: linear-gradient(#000 72%, rgba(0, 0, 0, .55) 88%, transparent 100%);
   mask-image: linear-gradient(#000 72%, rgba(0, 0, 0, .55) 88%, transparent 100%);
@@ -348,8 +348,10 @@ section { padding: 5.5rem 0; position: relative; }
   background:
     /* the nav is transparent until you scroll, so the sky under it has to come down */
     linear-gradient(rgba(9, 20, 34, .7) 0%, rgba(9, 20, 34, .18) 9%, transparent 16%),
-    linear-gradient(98deg, rgba(9, 20, 34, .92) 0%, rgba(9, 20, 34, .78) 26%, rgba(9, 20, 34, .34) 50%, rgba(9, 20, 34, .06) 72%, transparent 100%),
-    linear-gradient(transparent 62%, rgba(9, 20, 34, .5) 86%, var(--bg) 100%);
+    linear-gradient(98deg, rgba(9, 20, 34, .92) 0%, rgba(9, 20, 34, .8) 26%, rgba(9, 20, 34, .4) 50%, rgba(9, 20, 34, .12) 72%, rgba(9, 20, 34, .04) 100%),
+    /* the facade carries on below his feet, so the base goes dark and he stands on
+       that rather than halfway up a wall */
+    linear-gradient(transparent 40%, rgba(9, 20, 34, .58) 64%, rgba(9, 20, 34, .96) 82%, var(--bg) 100%);
 }
 
 .hero-grid { position: relative; z-index: 3; display: grid; grid-template-columns: 1.05fr .95fr; gap: 1.5rem; align-items: center; width: 100%; }
@@ -379,19 +381,27 @@ section { padding: 5.5rem 0; position: relative; }
 /* the portrait is blended into the scene rather than cut out of it */
 .hero-photo {
   position: relative; align-self: end; justify-self: center; width: 100%; max-width: 460px;
+  /* drops his feet into the dark base rather than leaving him on the wall */
+  margin-bottom: -2.4rem;
   /* The portrait is a cut-out with a real alpha channel, so there is no frame to blend:
-     he stands in the scene the way the reference does. The only mask is a short fade at
-     the base, because the photo stops at his shins and a hard cut would show. */
-  -webkit-mask-image: linear-gradient(#000 82%, rgba(0, 0, 0, .45) 93%, transparent 100%);
-  mask-image: linear-gradient(#000 82%, rgba(0, 0, 0, .45) 93%, transparent 100%);
+     he stands in the scene the way the reference does. This frame reaches his shoes, so
+     unlike the last one it needs no fade at the base. */
 }
 .hero-photo img {
-  width: 100%; height: clamp(400px, 40vw, 520px);
+  width: 100%; height: clamp(380px, 36vw, 470px);
   /* contain, not cover: cropping a cut-out would slice through him. */
   object-fit: contain; object-position: 50% 100%;
   /* drop-shadow follows the alpha, so the scene's light falls off his actual edge
      rather than off a rectangle. */
   filter: saturate(1.04) contrast(1.03) drop-shadow(0 22px 42px rgba(4, 12, 24, .5));
+}
+/* a contact shadow under his shoes: without one a cut-out reads as floating,
+   however dark the base behind it goes */
+.hero-photo::after {
+  content: ''; position: absolute; left: 50%; bottom: 2.1rem; transform: translateX(-50%);
+  width: 54%; height: 22px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(2, 8, 16, .72), transparent 72%);
+  filter: blur(7px);
 }
 
 /* trusted-by strip */
@@ -749,14 +759,17 @@ kbd { font-family: var(--mono); font-size: .72rem; background: rgba(255,255,255,
   .btn { padding: .76rem 1.2rem; font-size: .89rem; }
   .shots .shot img { height: 220px; }
   body > footer .wrap { justify-content: flex-start; }
-  /* a narrow screen sees less of the frame, so lean on the ridge rather than the water */
-  .scene-photo { object-position: 62% 46%; }
+  /* A narrow screen shows a quarter of the frame, which turns the lettering into
+     stray capitals. The crop fits vertically here, so object-position has nothing to
+     move: the layer is grown past the container instead and the lettering falls out
+     of frame, leaving the window bays. */
+  .scene-photo { height: 150%; top: -42%; object-position: 50% 50%; }
   /* stacked, the copy sits over the lake rather than beside it, so the scrim has to
      darken downward instead of sideways */
   .scrim {
     background:
       linear-gradient(rgba(9, 20, 34, .7) 0%, rgba(9, 20, 34, .18) 9%, transparent 16%),
-      linear-gradient(transparent 22%, rgba(9, 20, 34, .62) 42%, rgba(9, 20, 34, .88) 66%, var(--bg) 100%);
+      linear-gradient(transparent 12%, rgba(9, 20, 34, .66) 32%, rgba(9, 20, 34, .96) 52%, var(--bg) 100%);
   }
 }
 
@@ -825,10 +838,10 @@ kbd { font-family: var(--mono); font-size: .72rem; background: rgba(255,255,255,
 </nav>
 
 <header class="hero" id="top">
-  <!-- Crater Lake at blue hour by Frank Marcheski on Unsplash, flipped so the ridge
-       falls behind the portrait and the still water behind the headline. -->
+  <!-- The facade of Ell Hall, cropped out of the same frame as the portrait above the
+       point where he stands, so the two layers share one light. -->
   <div class="scene" aria-hidden="true">
-    <img class="scene-photo" src="/images/hero-scene.webp" alt="" width="2000" height="1328"
+    <img class="scene-photo" src="/images/hero-scene.webp" alt="" width="1500" height="873"
          fetchpriority="high" decoding="async">
     <div class="scrim"></div>
   </div>
@@ -853,7 +866,7 @@ kbd { font-family: var(--mono); font-size: .72rem; background: rgba(255,255,255,
       </div>
 
       <div class="hero-photo" data-hero="6">
-        <img src="/images/aditya-cutout.webp" alt="Aditya Mitra, standing, in a navy suit and tie" width="760" height="1509" fetchpriority="high" />
+        <img src="/images/aditya-cutout.webp" alt="Aditya Mitra, standing, in a navy suit and tie" width="480" height="1181" fetchpriority="high" />
       </div>
     </div>
 
