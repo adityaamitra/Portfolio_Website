@@ -14,6 +14,10 @@ A fast, dependency-free personal portfolio built with vanilla HTML, CSS, and Jav
 - **Motion** — hero name rises letter by letter, section titles decode out of scrambled glyphs, project terminals type themselves out on scroll, the experience timeline draws itself as you read, plus card spotlights, button shine/ripple, and a spark burst on "copy email". Every one of these is disabled under `prefers-reduced-motion`.
 - **Accessibility** — AA contrast throughout, focus-trapped overlays with focus restore, visible focus rings, 44px touch targets, skip link.
 - **SEO ready** — Open Graph tags and JSON-LD `Person` schema.
+- **A hero scene with no photographs** — the ridges, treeline, water and evening sky behind
+  the portrait are layered CSS gradients and inline SVG, so the whole scene costs no requests
+  and scales to any width. The portrait is feathered into it with an elliptical mask rather
+  than framed.
 - **Fully static** — no build step, no framework, no dependencies beyond Google Fonts.
 
 ## Structure
@@ -31,7 +35,7 @@ portfolio/
 
 ## Sections
 
-Home · About · Experience · Skills · Projects · References · Contact
+Home · About · What I build · Experience · Skills · Projects · References · Contact
 
 ## Editing projects
 
@@ -157,9 +161,20 @@ Static site — deploys as-is on Vercel, Netlify, or GitHub Pages.
 ## Design
 
 - **Fonts:** Space Grotesk (display) + Inter (body) + JetBrains Mono (labels, tags)
-- **Palette:** `#070712` background, indigo `#6366f1` to violet `#7c5cfc` accents, cyan `#22d3ee` for terminal output
-- **Layout:** fixed nav with a centred link row and a Hire me pill, split hero with a violet disc and a floating code card, centred section headers with a short gradient rule, stat tiles, skill bars, a 3-up project grid with numbered cards, quote cards, and a 3-column contact band.
-- Skill bars carry no percentages on purpose. The `core` badge marks the day-to-day stack instead, since a self-assigned "Python 90%" means nothing to a reader.
+- **Palette:** `#091422` background, blue `#2f7fff` to cyan `#38bdf8` accents, `#63a4ff` for
+  links and terminal output. One blue family runs through the nav, the hero scene, the skyline
+  above the footer and the two canvas easter eggs, so nothing reads as borrowed from elsewhere.
+- **Layout:** fixed nav with a centred link row and a Hire me pill, a hero that sits inside a
+  drawn evening landscape with the portrait masked into it, a strip of where I've worked and
+  studied, a scrolling marquee of the stack, a two-column About with a facts card, a 4-up
+  "What I build" row, a timeline whose rail fills as you read, skill bars, a 3-up project grid
+  with numbered cards, quote cards, and a closing band with a city skyline under the call to
+  action.
+- Skill bars carry no percentages on purpose. The `core` badge marks the day-to-day stack
+  instead, since a self-assigned "Python 90%" means nothing to a reader.
+- The logo strip is titled **Where I've worked and studied** and lists only places I have
+  actually been. A row of company logos I have no connection to would read as a credential
+  claim, so there isn't one.
 - Dark only. There's no light theme at the moment.
 
 ## Contact
