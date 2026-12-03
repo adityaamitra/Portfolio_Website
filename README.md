@@ -45,6 +45,7 @@ Each entry in `data/projects.json` supports:
 {
   "id": "slug",
   "order": 1,
+  "cardArt": "terminal",           // optional - force the terminal even with screenshots
   "title": "...",
   "period": "2025 — Present",
   "description": "Card blurb",
@@ -71,7 +72,9 @@ Cards render in `order`. `demo`, `demoLabel`, `screenshots` and `caseStudy` can 
 **Card art:** a project with `screenshots` shows the first one. Everything else falls
 back to a hand-written mini terminal from the `VISUALS` map in `index.html`, keyed by
 project id, so the grid never shows an empty frame. A screenshot that fails to load
-swaps itself for a terminal too. Cards show the first two `metrics`, clamp the
+swaps itself for a terminal too. Set `"cardArt": "terminal"` to keep the terminal on
+the card even when the project has screenshots. The gallery in the modal still shows
+all of them. Cards show the first two `metrics`, clamp the
 description to four lines and cap tags at five, so a row stays level. The case study
 modal shows all of them.
 
@@ -161,6 +164,9 @@ Static site — deploys as-is on Vercel, Netlify, or GitHub Pages.
 ## Design
 
 - **Fonts:** Space Grotesk (display) + Inter (body) + JetBrains Mono (labels, tags)
+- **Portrait:** the hero photo fills its frame corner to corner, so a soft vignette would
+  only wash it out. It sits in an arch instead, with a linear mask dissolving the base into
+  the water, which keeps the subject sharp and makes the shape read as deliberate.
 - **Palette:** `#091422` background, blue `#2f7fff` to cyan `#38bdf8` accents, `#63a4ff` for
   links and terminal output. One blue family runs through the nav, the hero scene, the skyline
   above the footer and the two canvas easter eggs, so nothing reads as borrowed from elsewhere.

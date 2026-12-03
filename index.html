@@ -386,21 +386,29 @@ section { padding: 5.5rem 0; position: relative; }
 /* the portrait is blended into the scene rather than cut out of it */
 .hero-photo {
   position: relative; align-self: end; justify-self: center; width: 100%; max-width: 430px;
-  /* One elliptical mask feathers every edge at once, so the portrait dissolves into
-     the scene instead of sitting on it as a rectangle. It lives on the wrapper, not
-     the image, so the light-spill overlay below is cut to the same shape. A stacked
-     mask-composite does the same job but is not reliable across browsers. */
-  -webkit-mask-image: radial-gradient(ellipse 58% 52% at 50% 46%, #000 40%, rgba(0,0,0,.6) 70%, transparent 100%);
-  mask-image: radial-gradient(ellipse 58% 52% at 50% 46%, #000 40%, rgba(0,0,0,.6) 70%, transparent 100%);
+  /* The portrait fills its frame corner to corner, so a soft vignette would only
+     wash the subject out. An arch gives it a deliberate shape instead, and the
+     linear mask dissolves the base into the water so he stands in the scene rather
+     than on top of it. The mask lives on the wrapper so the light-spill overlay
+     below is cut to the same shape. */
+  border-radius: 215px 215px 20px 20px;
+  -webkit-mask-image: linear-gradient(#000 68%, rgba(0, 0, 0, .55) 88%, transparent 100%);
+  mask-image: linear-gradient(#000 68%, rgba(0, 0, 0, .55) 88%, transparent 100%);
 }
 .hero-photo img {
   width: 100%; height: clamp(380px, 46vw, 540px);
-  object-fit: cover; object-position: 50% 12%;
+  object-fit: cover; object-position: 50% 2%;
   filter: saturate(1.05) contrast(1.04);
+  border-radius: inherit;
+}
+/* a hairline rim so the arch reads as a frame, not a crop */
+.hero-photo::before {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgba(147, 197, 253, .22);
 }
 /* a touch of the scene's light spilling back over the portrait */
 .hero-photo::after {
-  content: ''; position: absolute; inset: 0; pointer-events: none;
+  content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
   background: linear-gradient(195deg, rgba(99, 164, 255, .14), transparent 46%);
 }
 
@@ -867,7 +875,7 @@ kbd { font-family: var(--mono); font-size: .72rem; background: rgba(255,255,255,
       </div>
 
       <div class="hero-photo" data-hero="6">
-        <img src="/images/aditya.jpg" alt="Aditya Mitra in a navy suit, sitting on stone steps" width="724" height="1086" fetchpriority="high" />
+        <img src="/images/aditya.jpg" alt="Aditya Mitra in a navy suit, standing outside Northeastern's Hayden Hall" width="859" height="1290" fetchpriority="high" />
       </div>
     </div>
 
@@ -1580,7 +1588,9 @@ const VISUALS = {
 // Card art. A real screenshot wins where there is one, and the hand-written terminal
 // stands in everywhere else, so the grid never shows an empty frame.
 function visualHtml(p, i) {
-  const shot = (p.screenshots || [])[0];
+  // "cardArt": "terminal" keeps the hand-written terminal on the card even when the
+  // project has screenshots. The gallery in the modal still shows all of them.
+  const shot = p.cardArt === 'terminal' ? null : (p.screenshots || [])[0];
   const num = `<span class="proj-num">${String(i + 1).padStart(2, '0')}</span>`;
 
   if (shot) {
