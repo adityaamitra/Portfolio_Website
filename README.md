@@ -14,6 +14,9 @@ A fast, dependency-free personal portfolio built with vanilla HTML, CSS, and Jav
 - **Motion** — hero name rises letter by letter, section titles decode out of scrambled glyphs, project terminals type themselves out on scroll, the experience timeline draws itself as you read, plus card spotlights, button shine/ripple, and a spark burst on "copy email". Every one of these is disabled under `prefers-reduced-motion`.
 - **Accessibility** — AA contrast throughout, focus-trapped overlays with focus restore, visible focus rings, 44px touch targets, skip link.
 - **SEO ready** — Open Graph tags and JSON-LD `Person` schema.
+- **A hero that costs one image** — the portrait sits in a rounded gradient frame over a
+  deep CSS gradient with two soft lights in it. No background photograph, so the only thing
+  the hero downloads is the portrait itself.
 - **Fully static** — no build step, no framework, no dependencies beyond Google Fonts.
 
 ## Structure
@@ -22,7 +25,7 @@ A fast, dependency-free personal portfolio built with vanilla HTML, CSS, and Jav
 portfolio/
 ├── index.html               # Entire site (HTML + CSS + JS)
 ├── data/projects.json       # Project data + case-study content
-├── images/                  # Hero photo + project screenshots
+├── images/                  # Hero portrait + project screenshots
 ├── Aditya_Mitra_Resume.pdf  # Resume served by the site
 ├── 404.html
 ├── robots.txt, sitemap.xml
@@ -31,7 +34,7 @@ portfolio/
 
 ## Sections
 
-About · Experience · Projects · Skills · Resume · References · Contact
+Home · About · What I build · Experience · Skills · Projects · References · Contact
 
 ## Editing projects
 
@@ -41,6 +44,7 @@ Each entry in `data/projects.json` supports:
 {
   "id": "slug",
   "order": 1,
+  "cardArt": "terminal",           // optional - force the terminal even with screenshots
   "title": "...",
   "period": "2025 — Present",
   "description": "Card blurb",
@@ -63,6 +67,15 @@ Each entry in `data/projects.json` supports:
 
 Cards render in `order`. `demo`, `demoLabel`, `screenshots` and `caseStudy` can be
 `null` or omitted, and the card degrades to repo link only.
+
+**Card art:** a project with `screenshots` shows the first one. Everything else falls
+back to a hand-written mini terminal from the `VISUALS` map in `index.html`, keyed by
+project id, so the grid never shows an empty frame. A screenshot that fails to load
+swaps itself for a terminal too. Set `"cardArt": "terminal"` to keep the terminal on
+the card even when the project has screenshots. The gallery in the modal still shows
+all of them. Cards show the first two `metrics`, clamp the
+description to four lines and cap tags at five, so a row stays level. The case study
+modal shows all of them.
 
 **Copy rule:** no em dashes and no semicolons anywhere in site copy.
 
@@ -150,8 +163,27 @@ Static site — deploys as-is on Vercel, Netlify, or GitHub Pages.
 ## Design
 
 - **Fonts:** Space Grotesk (display) + Inter (body) + JetBrains Mono (labels, tags)
-- **Palette:** `#0a0a14` background, violet `#8b5cf6` / cyan `#22d3ee` accents
-- Dark only — there's no light theme at the moment.
+- **Hero scene:** no photograph. Two soft radial lights over a deep linear gradient, so the
+  framed portrait is the only thing competing for attention. A second layer settles the base
+  into the page so there is no edge above the next section.
+- **Portrait:** `images/aditya.jpg` in a 24px rounded frame with a 1px gradient border, drawn
+  with `mask-composite` so the border is a gradient rather than a colour. A conic gradient
+  travels around it, and the photo floats on a slow alternate loop. Both stop under
+  `prefers-reduced-motion`. The same file serves Open Graph and the JSON-LD schema.
+- **Palette:** `#091422` background, blue `#2f7fff` to cyan `#38bdf8` accents, `#63a4ff` for
+  links and terminal output. One blue family runs through the nav, the hero scene, the skyline
+  above the footer and the two canvas easter eggs, so nothing reads as borrowed from elsewhere.
+- **Layout:** fixed nav with a centred link row and a Hire me pill, a split hero with the
+  framed portrait on the right, a strip of where I've worked and studied, a scrolling marquee of the stack, a two-column About with a facts card, a 4-up
+  "What I build" row, a timeline whose rail fills as you read, skill bars, a 3-up project grid
+  with numbered cards, quote cards, and a closing band with a city skyline under the call to
+  action.
+- Skill bars carry no percentages on purpose. The `core` badge marks the day-to-day stack
+  instead, since a self-assigned "Python 90%" means nothing to a reader.
+- The logo strip is titled **Where I've worked and studied** and lists only places I have
+  actually been. A row of company logos I have no connection to would read as a credential
+  claim, so there isn't one.
+- Dark only. There's no light theme at the moment.
 
 ## Contact
 

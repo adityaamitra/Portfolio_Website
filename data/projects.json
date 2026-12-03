@@ -2,6 +2,7 @@
   {
     "id": "bytescroll",
     "order": 1,
+    "cardArt": "terminal",
     "title": "ByteScroll: A Learning Feed Instead of a Doomscroll",
     "period": "2026",
     "description": "A mobile-first learning feed that replaces the morning scroll with structured Python and system design practice. 164 curated cards across 18 modules, every unit teaching a concept and showing a worked example before it quizzes you. Progress starts local with no signup and syncs across devices after a passwordless sign-in.",
