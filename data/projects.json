@@ -88,8 +88,66 @@
     }
   },
   {
-    "id": "algosensei",
+    "id": "somethingai",
     "order": 2,
+    "title": "SomethingAI: Plain English to Running Automations",
+    "period": "2026 - Present",
+    "description": "A workflow automation platform where you describe what you want in plain English and an LLM compiles it into a directed graph of MCP tool calls that gets stored, scheduled, and executed. Built with two friends. I own the database layer, the AWS deployment pipeline, and the domain and HTTPS setup that OAuth callbacks depend on.",
+    "metrics": [
+      { "value": "3", "label": "engineers co-building" },
+      { "value": "2", "label": "services: web app and Go worker" },
+      { "value": "0", "label": "in-place edits, versions are append-only" }
+    ],
+    "tags": ["Next.js 16", "React 19", "TypeScript", "Prisma 7", "Postgres", "Go", "MCP", "AWS ECS", "Terraform"],
+    "repo": "https://github.com/Aakarsh911/SomethingAI",
+    "demo": null,
+    "demoLabel": null,
+    "extraLinks": [],
+    "caseStudy": {
+      "intro": "Most automation tools make you wire up the boxes yourself. SomethingAI takes a sentence instead. You describe the automation you want, an LLM compiles it into a directed graph of MCP tool calls, and the platform stores, schedules, and runs it. I'm building it with two friends: Aakarsh, who owns the repo, and a teammate who owns MCP connections and OAuth. My half is everything underneath. The database layer, the AWS deployment pipeline, and the domain and HTTPS setup that OAuth callbacks and webhooks depend on.",
+      "sections": [
+        {
+          "heading": "How the pieces fit",
+          "paragraphs": [
+            "A Next.js 16 App Router app (React 19, TypeScript) takes the user's request and handles auth through Clerk, mirroring users into a local table with a webhook. The LLM compiles that request into a workflow graph, and MCP connections and OAuth run through Composio.",
+            "The web app writes queued WorkflowRun rows into Postgres through Prisma 7. A separate Go worker claims those rows, executes them, and also owns scheduling, which means nothing fires unless the worker is up. Splitting execution out of the web app keeps a long-running tool call from tying up a request handler."
+          ]
+        },
+        {
+          "heading": "Storing a graph that keeps changing",
+          "paragraphs": [
+            "The obvious design is normalized node and edge tables. I went the other way. A workflow graph is stored as a JSONB snapshot in an append-only workflow_versions table. Editing a workflow writes a new version and moves workflows.current_version_id to point at it. Old rows are never updated, so every past state of an automation stays recoverable and undoing a bad edit is a pointer move.",
+            "The tradeoff is that Postgres cannot validate what sits inside JSONB, so validation moves up a layer. Every write passes a Zod schema and a graph validator before it reaches the database. Concurrent saves are handled with optimistic concurrency through Prisma's updateMany, where a returned count of 0 means someone else won the race and the save is rejected instead of silently overwriting."
+          ]
+        },
+        {
+          "heading": "Decisions made early so they don't hurt later",
+          "paragraphs": [
+            "org_id sits on every core table from day one. Nobody needs multi-tenancy yet, but retrofitting a tenant key across a live schema is the kind of migration that eats a week.",
+            "Secrets never live in graph JSON. A node references a connection_id and the credential is resolved at execution time, so exporting or versioning a workflow cannot leak a token.",
+            "The Prisma schema is split into per-owner files under prisma/models using multi-file schema support, so three people can work without colliding in one file. Partial unique indexes and check constraints that Prisma cannot express go into hand-edited SQL migrations created with migrate dev --create-only.",
+            "Seeded fake MCP rows let the persistence work move forward without waiting on the OAuth integration to land."
+          ]
+        },
+        {
+          "heading": "Getting it onto AWS",
+          "paragraphs": [
+            "RDS for Postgres with separate pooled and direct connection strings, ECR repositories for both images, and ECS Fargate for the services. The web app sits behind an ALB. The worker runs with no load balancer but needs outbound internet access to reach MCP endpoints. Credentials live in Secrets Manager. Route 53, an ACM certificate, and ALB listeners handle the domain and HTTPS, with Composio OAuth and Clerk webhook callback URLs updated to match.",
+            "All of it is defined in Terraform and shipped through GitHub Actions using OIDC rather than long-lived access keys, sequenced as network and database first, then images, then ECS services, then the domain, then CI/CD."
+          ]
+        },
+        {
+          "heading": "Where it stands",
+          "paragraphs": [
+            "The persistence design and the deployment plan are done. Still open: whether the web app stays on Vercel or moves fully onto ECS, the domain purchase, and two gaps I flagged to the team, a missing orgs table and a shared Prisma client singleton."
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "algosensei",
+    "order": 3,
     "title": "AlgoSensei: GenAI DSA Tutor",
     "period": "2025 - Present",
     "description": "A Socratic tutoring app for 175+ LeetCode problems across 14 DSA patterns. Instead of handing you the solution, it asks calibrated questions until you reach the insight yourself. A two-stage leakage gate makes that architecturally enforced: the system cannot reveal the answer even if you ask directly.",
@@ -133,7 +191,7 @@
   },
   {
     "id": "multi-agent-productivity-assistant",
-    "order": 3,
+    "order": 4,
     "title": "Multi-Agent Personal Productivity Assistant",
     "period": "2026",
     "description": "A multi-agent CrewAI system with 6 specialized agents and 5 custom Python tools that turns a raw task list into Eisenhower-scored priorities, a time-blocked weekly schedule, meeting prep packages, and a 30-day roadmap, streamed live to a Flask dashboard over SSE.",
@@ -174,7 +232,7 @@
   },
   {
     "id": "dqn-atari-freeway",
-    "order": 4,
+    "order": 5,
     "title": "Deep Q-Learning on Atari Freeway",
     "period": "2025",
     "description": "A DQN agent trained from scratch on ALE/Freeway-v5 with no rules and no instructions, just a +1 reward per crossing. Implements the full Mnih et al. 2015 architecture in PyTorch and reaches 73% of human-level performance after 5,000 episodes on a free Kaggle T4 GPU.",
@@ -215,7 +273,7 @@
   },
   {
     "id": "med-llama-medical-qa",
-    "order": 5,
+    "order": 6,
     "title": "Med-Llama: Medical Q&A with a Fine-Tuned LLM",
     "period": "2025",
     "description": "Llama-3.2-1B-Instruct fine-tuned on the MedQuAD medical Q&A dataset with LoRA/PEFT, training under 1% of the model's parameters on a free Kaggle T4. Evaluated with ROUGE against the base model, with automatic medical disclaimers baked into every response.",

@@ -10,7 +10,7 @@ A fast, dependency-free personal portfolio built with vanilla HTML, CSS, and Jav
 
 - **Single-column scroll** — fixed top nav with scroll-spy and a reading-progress bar; below 860px it collapses to a slide-down menu, with a back-to-top button once you're past the hero.
 - **Data-driven projects** — project cards render from [`data/projects.json`](data/projects.json), each with metrics, tech tags, links, and a full case study (sourced from the project READMEs) shown in a modal. If the fetch fails, the section falls back to a card pointing at GitHub.
-- **Interactive terminal** — press `` ` `` (or the `>_` button) for a shell with `help`, `projects`, `open <n>`, `matrix`, and a table-tennis easter egg.
+- **Interactive terminal** — press `` ` `` (or the `>_` button) for a shell with `help`, `projects`, `open <n>`, `source`, `matrix`, and a table-tennis easter egg.
 - **Motion** — hero name rises letter by letter, section titles decode out of scrambled glyphs, project terminals type themselves out on scroll, the experience timeline draws itself as you read, plus card spotlights, button shine/ripple, and a spark burst on "copy email". Every one of these is disabled under `prefers-reduced-motion`.
 - **Accessibility** — AA contrast throughout, focus-trapped overlays with focus restore, visible focus rings, 44px touch targets, skip link.
 - **SEO ready** — Open Graph tags and JSON-LD `Person` schema.
@@ -22,7 +22,10 @@ A fast, dependency-free personal portfolio built with vanilla HTML, CSS, and Jav
 portfolio/
 ├── index.html               # Entire site (HTML + CSS + JS)
 ├── data/projects.json       # Project data + case-study content
+├── images/                  # Hero photo + project screenshots
 ├── Aditya_Mitra_Resume.pdf  # Resume served by the site
+├── 404.html
+├── robots.txt, sitemap.xml
 └── README.md
 ```
 
@@ -47,12 +50,21 @@ Each entry in `data/projects.json` supports:
   "demo": "https://...",            // optional
   "demoLabel": "Live demo",         // optional
   "extraLinks": [{ "href": "...", "label": "Demo video" }],
-  "caseStudy": {                    // optional — enables the modal
+  "screenshots": [                  // optional - enables the gallery + lightbox
+    { "src": "/images/<id>/shot.jpg", "w": 946, "h": 2048,
+      "caption": "Short caption", "alt": "Described for screen readers" }
+  ],
+  "caseStudy": {                    // optional - enables the modal
     "intro": "...",
     "sections": [{ "heading": "...", "paragraphs": ["..."] }]
   }
 }
 ```
+
+Cards render in `order`. `demo`, `demoLabel`, `screenshots` and `caseStudy` can be
+`null` or omitted, and the card degrades to repo link only.
+
+**Copy rule:** no em dashes and no semicolons anywhere in site copy.
 
 ## Local preview
 
@@ -62,6 +74,74 @@ python3 -m http.server 8000
 ```
 
 (A server is needed for the `fetch` of `projects.json`; opening `index.html` directly won't load projects.)
+
+## Traffic sources
+
+Two layers, because on the free plan neither one is enough on its own.
+
+### 1. Vercel Web Analytics
+
+Cookieless, no personal data. The loader sits in `<head>` in `index.html` and skips
+localhost, so the dev console stays clean.
+
+> **One-time setup:** Vercel dashboard -> this project -> **Analytics** -> **Enable**.
+> Until that is on, the script 404s and nothing is recorded. Enabling it is also what
+> creates the route, so if `/_vercel/insights/script.js` still 404s after a redeploy,
+> check the dashboard for this project's own script path and update the `src`.
+
+On the **Hobby** plan this gives referrers, page paths, countries, devices, browsers
+and OS, with a one month reporting window and 50,000 events a month.
+
+What Hobby does **not** give, and why layer 2 exists:
+
+| | Hobby | Pro |
+| --- | --- | --- |
+| Referrers, pages, countries, devices | yes | yes |
+| Custom events (`visit-source`) | no | yes |
+| UTM parameters panel | no | Plus / Enterprise |
+| Query strings in the Pages panel | stripped | stripped |
+
+So on Hobby a `?ref=` tag is invisible to Vercel. The code still sends a `visit-source`
+custom event, which starts working if the plan is ever upgraded, but nothing depends
+on it.
+
+### 2. A `?ref=` tag counted on Abacus
+
+Plenty of traffic arrives with no referrer at all (a resume PDF, an email signature,
+a job application form, a DM), and all of it lands in the dashboard as "direct".
+Tagging the links I hand out splits that bucket up, and each visit bumps one counter
+on Abacus, the same free no-account service already behind the visitor count and the
+pong scoreboard. No plan tier, no dashboard, nothing to log into.
+
+| Where the link lives | Use this URL |
+| --- | --- |
+| LinkedIn profile, website field | `https://adityamitra.vercel.app/?ref=linkedin` |
+| A LinkedIn post or comment | `https://adityamitra.vercel.app/?ref=linkedin-post` |
+| GitHub profile README or bio | `https://adityamitra.vercel.app/?ref=github` |
+| Resume PDF | `https://adityamitra.vercel.app/?ref=resume` |
+| Email signature | `https://adityamitra.vercel.app/?ref=email` |
+| Job application forms | `https://adityamitra.vercel.app/?ref=application` |
+| QR code or business card | `https://adityamitra.vercel.app/?ref=card` |
+| A write-up or newsletter | `https://adityamitra.vercel.app/?ref=article` |
+
+`utm_source` works the same way if a tool adds it automatically.
+
+**Use a tag from this list.** Anything else is counted under `other`, so new tags have
+to be added to the `TRACKED` array in `index.html` first.
+
+How it behaves: the tag wins over the referrer, a bare referrer is normalised to a
+short name (`linkedin`, `github`, `google`), a visit with neither is `direct`, and the
+first source ever seen in a browser is kept in `localStorage` so a bookmark return
+still credits whatever originally found me. One count per tab, not per page view, and
+the tag is stripped from the address bar afterwards so a copied link does not mislabel
+the next person.
+
+### Reading it
+
+- **The tally, on the site itself:** press `` ` `` and type `sources`. Prints every
+  source with a bar chart and a percentage. Deliberately left out of `help`.
+- **This visit:** type `source`. Useful for checking a freshly tagged link works.
+- **Referrers, pages, countries, devices:** Vercel dashboard -> **Analytics**.
 
 ## Deployment
 
