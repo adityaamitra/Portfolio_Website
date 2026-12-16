@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What should ByteScroll show you tomorrow? | Aditya Mitra</title><meta name="description" content="How one wrong answer changes the next study session, and why progress gets tricky across two devices.">
+<link rel="canonical" href="https://adityamitra.vercel.app/blog/bytescroll/">
+<meta property="og:title" content="What should ByteScroll show you tomorrow?"><meta property="og:description" content="How one wrong answer changes the next study session, and why progress gets tricky across two devices.">
+<meta property="og:image" content="https://adityamitra.vercel.app/images/boston.webp"><meta property="og:url" content="https://adityamitra.vercel.app/blog/bytescroll/">
+<meta name="theme-color" content="#0e0e16">
+<link rel="icon" href="/favicon-16.png?v=2" type="image/png" sizes="16x16" />
+<link rel="icon" href="/favicon-32.png?v=2" type="image/png" sizes="32x32" />
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" sizes="any" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" sizes="180x180" />
+<meta name="google-site-verification" content="GgJLbFoo9lLRMgmfBostFbIOF-GZNkzieqhezyiQtoY" />
+
+<!-- Vercel Web Analytics. Cookieless, no personal data, skipped on localhost so the
+     dev console stays clean. Enable it once in the Vercel project dashboard, which is
+     what creates this route. If it ever 404s, the dashboard shows the project's own
+     script path and this src should be changed to match. -->
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  (function () {
+    var h = location.hostname;
+    if (h === 'localhost' || h === '127.0.0.1' || h === '' || h.endsWith('.local')) return;
+    var s = document.createElement('script');
+    s.defer = true;
+    s.src = '/_vercel/insights/script.js';
+    document.head.appendChild(s);
+  })();
+</script>
+<meta property="og:type" content="article"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "What should ByteScroll show you tomorrow?", "datePublished": "2026-12-15", "description": "How one wrong answer changes the next study session, and why progress gets tricky across two devices.", "author": {"@type": "Person", "name": "Aditya Mitra", "url": "https://adityamitra.vercel.app"}, "url": "https://adityamitra.vercel.app/blog/bytescroll/"}</script>
+<link rel="stylesheet" href="/portfolio.css"><link rel="stylesheet" href="/journal.css">
+</head><body id="home"><div id="progress-bar" aria-hidden="true"></div><a class="skip" href="#reading">Skip to content</a>
+<header>
+ <div class="wrap top">
+  <a class="wordmark" href="/#home" aria-label="Aditya Mitra, home">
+    <svg width="32" height="26" viewBox="0 0 32 26" fill="currentColor" aria-hidden="true">
+    <path d="M6 0h4v4H6zm16 0h4v4h-4zM10 4h12v3h5v4h4v11h-4v-7h-2v7h-4v-3H11v3H7v-7H5v7H1V11h4V7h5zm-1 7v4h4v-4zm10 0v4h4v-4zM3 22h5v3H3zm21 0h5v3h-5z" fill-rule="evenodd"/></svg>
+    Aditya Mitra
+  </a>
+  <nav id="nav-links" aria-label="Sections">
+    <a href="/#projects">Projects</a><a href="/#skills">Skills</a><a href="/#experience">Education &amp; Experience</a><a href="/blog/" aria-current="page">Blog</a><a href="/#about">About</a><a href="/#contact">Contact</a>
+  </nav>
+  <div class="utilities">
+
+    <a class="resume" href="/Aditya_Mitra_Resume.pdf" target="_blank" rel="noopener">Résumé <svg viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+    <button id="menu" aria-label="Toggle navigation" aria-controls="nav-links" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 17h18"/></svg></button>
+  </div>
+ </div>
+</header>
+<main id="reading"><div class="wrap journal article">
+    <a href="/blog/" class="back">← All articles</a>
+    <div class="article-head bytescroll"><div><small>ByteScroll / Learning systems</small>
+    <h1>What should ByteScroll show you tomorrow?</h1><div class="byline"><img width="36" height="36" alt="" src="/images/aditya.jpg">Aditya Mitra <span>·</span> Dec 15, 2026 <span>·</span> 5 min read</div></div>
+    <span class="illustration" aria-hidden="true"></span></div>
+    <div class="reading-grid">
+     <aside><details class="contents" open><summary>On this page</summary><a href="#one-answer-three-different-records">One answer, three different records</a><a href="#a-schedule-you-can-calculate-by-hand">A schedule you can calculate by hand</a><a href="#what-happens-when-five-cards-compete-for-three-spots">What happens when five cards compete for three spots?</a><a href="#the-harder-case-is-signing-in">The harder case is signing in</a><a href="#what-i-would-change-next">What I would change next</a><a href="#sources">Source code</a></details><button class="share">Copy article link</button></aside>
+     <article class="prose"><p>Five minutes is enough time to practice a Python concept. It’s also enough time to open a course, find the right chapter, try to remember where you left off and close the app without answering a single question.</p>
+<p>That gave me a useful design constraint. <strong>Opening ByteScroll should answer the question “What do I do next?”</strong> I could make the first card easy to find. The more interesting problem was choosing the card that would be waiting when someone came back.</p>
+<h2 id="one-answer-three-different-records">One answer, three different records</h2>
+<p>Imagine a learner looking at a Python list. The question asks which item <code>scores[-1]</code> returns. The learner picks the first item, reads the explanation, and comes back tomorrow. Should the app count that card as finished?</p>
+<p>For tracking what they have already seen, yes. For deciding whether they can reliably use negative indexing, one wrong answer is a good reason to revisit it. In ByteScroll I keep three pieces of information separate.</p>
+<ul>
+<li><strong>Completion</strong> tracks which steps the learner has visited. The first completion earns the step’s XP. Seeing the same step again doesn’t earn it twice.</li>
+<li><strong>Attempts</strong> track how many questions the learner has actually answered and how many answers were correct, including repeat attempts.</li>
+<li><strong>The review queue</strong> records when a particular question should come back.</li>
+</ul>
+<p>This matters even for a card with no quiz. Reading a worked example can move the session forward. With no right or wrong answer to record, the review queue stays unchanged. Treating “no answer” as a wrong answer would quietly fill tomorrow’s session with material the learner never got a chance to recall.</p>
+<h2 id="a-schedule-you-can-calculate-by-hand">A schedule you can calculate by hand</h2>
+<p>Each review item has a step ID, a due date, an interval and a repetition count. A first correct answer gets three days. A later correct answer doubles the previous interval, with a floor of three days and a ceiling of thirty. A miss resets the interval to one day and clears the repetition count.</p>
+<p>Here’s the scheduling rule in simplified form.</p>
+<pre><code class="language-text">missed                     → 1 day
+first correct answer       → 3 days
+another correct answer     → clamp(previous × 2, 3, 30)
+</code></pre>
+<p>Try the rule below. Each answer advances the example to the next scheduled review. The dates are relative to the first attempt.</p>
+<div class="experiment" data-experiment="bytescroll"></div>
+
+<p>A detail I like about this implementation is that there can be only one scheduled return per step. The update removes the old entry for that step before adding its replacement. If a learner misses the same question twice, the app changes its date instead of leaving two identical reminders in the queue.</p>
+<p>The intervals are a product choice. I haven’t measured whether three days is the best interval for every learner. A production experiment I’d like to run would compare recall on the next attempt at different intervals, controlling for the difficulty of the concept.</p>
+<h2 id="what-happens-when-five-cards-compete-for-three-spots">What happens when five cards compete for three spots?</h2>
+<p>Suppose two questions are overdue, three lessons are new and the learner wants a three-card session. The session builder orders the due questions by date, adds unseen material, then considers questions from weaker concepts and previously practiced questions. It removes duplicate IDs, filters out excluded steps and takes the requested number.</p>
+<p>In this example the learner gets both reviews and one new lesson. If a review also belongs to a weak concept, it still occupies one spot. If every slot goes to overdue work, the learner gets no new material on that pass.</p>
+<p>That last case is a tradeoff. Someone returning after a long break might spend the entire session revisiting old questions. I’d try reserving one slot for a new concept and measuring whether learners come back the next day, alongside how well they recall the reviews they completed.</p>
+<h2 id="the-harder-case-is-signing-in">The harder case is signing in</h2>
+<p>ByteScroll lets people start locally. When a learner signs in, the web client looks for their saved progress in Supabase. If a remote document already exists, the app loads it into memory and local storage. Otherwise it uploads the progress on the device. Later changes wait 700 milliseconds before saving, which groups rapid edits together.</p>
+<p>That makes a first sign-in straightforward. It also exposes a conflict. Imagine answering two questions as a guest on your phone, then signing in to an account that already has progress from your laptop. The existing cloud document wins. Those two local answers can disappear from the current view.</p>
+<p>A tempting fix is to take the union of completed IDs. That works for the question “Have I seen this card?” It cannot tell me whether the last attempt was a miss, whether two devices recorded the same event, or which due date to keep.</p>
+<h2 id="what-i-would-change-next">What I would change next</h2>
+<p>I’d start by saving a unique ID with each answer event. A sync could then ignore a repeated upload of the same event while retaining two genuinely different attempts on the same question. I’d also keep a revision number on the progress document so an older client could detect a conflicting write before replacing it.</p>
+<p>The first test I’d write uses two devices and one question. Both devices open the same progress snapshot. One gets the question right, the other misses it. Upload in both orders, then replay one upload. I want both attempts preserved, XP awarded once and the same review date after either sync order. That test would force me to decide how to order events before shipping a more elaborate sync system.</p>
+<p>For a learner, all of that engineering comes down to one small moment. They close the app, open it tomorrow, and the question they struggled with is there.</p>
+      <section id="sources"><h2>Source code</h2><p>Explore the version discussed here on <a href="https://github.com/adityaamitra/ByteScroll/tree/64121c035731181eb3d842027947c6aa7edc1a46" target="_blank" rel="noopener">GitHub at 64121c0</a>.</p><ul><li><a target="_blank" rel="noopener" href="https://github.com/adityaamitra/ByteScroll/blob/64121c035731181eb3d842027947c6aa7edc1a46/apps/web/src/lib/progress.ts#L363-L376">Review scheduling</a></li><li><a target="_blank" rel="noopener" href="https://github.com/adityaamitra/ByteScroll/blob/64121c035731181eb3d842027947c6aa7edc1a46/apps/web/src/lib/course-engine.ts#L104-L150">Session selection</a></li><li><a target="_blank" rel="noopener" href="https://github.com/adityaamitra/ByteScroll/blob/64121c035731181eb3d842027947c6aa7edc1a46/apps/web/src/components/learning-feed.tsx#L70-L109">Cloud hydration</a></li><li><a target="_blank" rel="noopener" href="https://github.com/adityaamitra/ByteScroll/blob/64121c035731181eb3d842027947c6aa7edc1a46/apps/web/src/lib/cloud-sync.ts#L26-L49">Supabase storage</a></li></ul></section>
+      <div class="read-next"><small>READ NEXT</small><a class="entry somethingai" href="/blog/somethingai/"><span class="illustration" aria-hidden="true"></span>
+    <div><small>SomethingAI <span>· 5 min read</span></small><h3>When a workflow reads a field that isn’t there</h3></div><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a></div>
+     </article>
+    </div></div></main>
+<footer class="wrap bottom"><span>© 2026 Aditya Mitra</span><span id="visitor-count" title="Counts visits once per browser tab session"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12-4 22 12Q12 28 2 12Z"/><circle cx="12" cy="12" r="3.4"/></svg><span>Visits <b>1,672</b></span><small>Dec 15, 2026</small></span><a href="#home">Back to top ↑</a></footer>
+<script src="/shared.js"></script><script src="/journal.js"></script></body></html>

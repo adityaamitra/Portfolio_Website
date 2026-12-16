@@ -7,21 +7,69 @@
     "period": "2026",
     "description": "A mobile-first learning feed that replaces the morning scroll with structured Python and system design practice. 164 curated cards across 18 modules, every unit teaching a concept and showing a worked example before it quizzes you. Progress starts local with no signup and syncs across devices after a passwordless sign-in.",
     "metrics": [
-      { "value": "164", "label": "curated learning cards" },
-      { "value": "18", "label": "modules, 2 tracks" },
-      { "value": "$0", "label": "AI API cost" }
+      {
+        "value": "164",
+        "label": "curated learning cards"
+      },
+      {
+        "value": "18",
+        "label": "modules, 2 tracks"
+      },
+      {
+        "value": "$0",
+        "label": "AI API cost"
+      }
     ],
-    "tags": ["Next.js", "React", "TypeScript", "Supabase", "Postgres + RLS", "FastAPI", "PWA", "Vercel"],
+    "tags": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Supabase",
+      "Postgres + RLS",
+      "FastAPI",
+      "PWA",
+      "Vercel"
+    ],
     "repo": "https://github.com/adityaamitra/ByteScroll",
     "demo": "https://bytescroll.vercel.app",
     "demoLabel": "Live app",
     "extraLinks": [],
     "screenshots": [
-      { "src": "/images/bytescroll/onboarding.jpg", "w": 946, "h": 2048, "caption": "Pick a track and a daily goal", "alt": "ByteScroll onboarding screen for choosing a track, a starting level, and a daily goal of 5, 10, or 20 cards" },
-      { "src": "/images/bytescroll/learn.jpg", "w": 946, "h": 2048, "caption": "The feed: teach, then example", "alt": "ByteScroll teaching card explaining Python variables, with a code example and a takeaway note" },
-      { "src": "/images/bytescroll/progress.jpg", "w": 946, "h": 2048, "caption": "XP, streaks, and cards due", "alt": "ByteScroll progress screen showing XP and level, learning days, accuracy, cards due for review, and seven-day activity" },
-      { "src": "/images/bytescroll/tracks-python.jpg", "w": 946, "h": 2048, "caption": "Python path, unlocked in order", "alt": "ByteScroll Python and algorithms track with 82 cards and modules that unlock in order" },
-      { "src": "/images/bytescroll/tracks-system-design.jpg", "w": 946, "h": 2048, "caption": "System design path", "alt": "ByteScroll system design track with 82 cards spanning foundations, networking, storage, scaling, and asynchronous systems" }
+      {
+        "src": "/images/bytescroll/onboarding.jpg",
+        "w": 946,
+        "h": 2048,
+        "caption": "Pick a track and a daily goal",
+        "alt": "ByteScroll onboarding screen for choosing a track, a starting level, and a daily goal of 5, 10, or 20 cards"
+      },
+      {
+        "src": "/images/bytescroll/learn.jpg",
+        "w": 946,
+        "h": 2048,
+        "caption": "The feed: teach, then example",
+        "alt": "ByteScroll teaching card explaining Python variables, with a code example and a takeaway note"
+      },
+      {
+        "src": "/images/bytescroll/progress.jpg",
+        "w": 946,
+        "h": 2048,
+        "caption": "XP, streaks, and cards due",
+        "alt": "ByteScroll progress screen showing XP and level, learning days, accuracy, cards due for review, and seven-day activity"
+      },
+      {
+        "src": "/images/bytescroll/tracks-python.jpg",
+        "w": 946,
+        "h": 2048,
+        "caption": "Python path, unlocked in order",
+        "alt": "ByteScroll Python and algorithms track with 82 cards and modules that unlock in order"
+      },
+      {
+        "src": "/images/bytescroll/tracks-system-design.jpg",
+        "w": 946,
+        "h": 2048,
+        "caption": "System design path",
+        "alt": "ByteScroll system design track with 82 cards spanning foundations, networking, storage, scaling, and asynchronous systems"
+      }
     ],
     "caseStudy": {
       "intro": "Like a lot of people, I opened Instagram Reels the moment I woke up, and a few minutes of scrolling could eat a real part of the morning. I wanted that time to go to Python and system design instead, but a traditional course had too much friction to compete: choose a lesson, find where you stopped, commit to a long video, open an editor before you have learned anything. The question that became this project was simple. What if learning Python felt as easy to begin as scrolling? ByteScroll is a mobile-first learning feed built around one deliberate sequence: learn, see an example, answer, understand, review.",
@@ -86,7 +134,9 @@
           ]
         }
       ]
-    }
+    },
+    "shortTitle": "ByteScroll",
+    "summary": "Turn a spare minute into a Python or system design lesson. Each card pairs a worked example with a question, then brings it back for review."
   },
   {
     "id": "somethingai",
@@ -95,14 +145,33 @@
     "period": "2026 - Present",
     "description": "A workflow automation platform where you describe what you want in plain English and an LLM compiles it into a directed graph of MCP tool calls that gets stored, scheduled, and executed. Built with two friends. I own the database layer, the AWS deployment pipeline, and the domain and HTTPS setup that OAuth callbacks depend on.",
     "metrics": [
-      { "value": "3", "label": "engineers co-building" },
-      { "value": "2", "label": "services: web app and Go worker" },
-      { "value": "0", "label": "in-place edits, versions are append-only" }
+      {
+        "value": "3",
+        "label": "engineers co-building"
+      },
+      {
+        "value": "2",
+        "label": "services: web app and Go worker"
+      },
+      {
+        "value": "0",
+        "label": "in-place edits, versions are append-only"
+      }
     ],
-    "tags": ["Next.js 16", "React 19", "TypeScript", "Prisma 7", "Postgres", "Go", "MCP", "AWS ECS", "Terraform"],
+    "tags": [
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "Prisma 7",
+      "Postgres",
+      "Go",
+      "MCP",
+      "AWS ECS",
+      "Terraform"
+    ],
     "repo": "https://github.com/Aakarsh911/SomethingAI",
-    "demo": null,
-    "demoLabel": null,
+    "demo": "https://somethingai-eight.vercel.app/",
+    "demoLabel": "Live app",
     "extraLinks": [],
     "caseStudy": {
       "intro": "Most automation tools make you wire up the boxes yourself. SomethingAI takes a sentence instead. You describe the automation you want, an LLM compiles it into a directed graph of MCP tool calls, and the platform stores, schedules, and runs it. I'm building it with two friends: Aakarsh, who owns the repo, and a teammate who owns MCP connections and OAuth. My half is everything underneath. The database layer, the AWS deployment pipeline, and the domain and HTTPS setup that OAuth callbacks and webhooks depend on.",
@@ -144,34 +213,56 @@
           ]
         }
       ]
-    }
+    },
+    "shortTitle": "SomethingAI",
+    "summary": "Describe a task in plain English, inspect the workflow graph, then run it. A Go worker picks up scheduled jobs from PostgreSQL."
   },
   {
     "id": "algosensei",
     "order": 3,
     "title": "AlgoSensei: GenAI DSA Tutor",
     "period": "2025 - Present",
-    "description": "A Socratic tutoring app for 175+ LeetCode problems across 14 DSA patterns. Instead of handing you the solution, it asks calibrated questions until you reach the insight yourself. A two-stage leakage gate makes that architecturally enforced: the system cannot reveal the answer even if you ask directly.",
+    "description": "A coding tutor for 175+ LeetCode problems across 14 algorithmic patterns. It offers progressively more specific questions and checks generated hints for clues that would give away the solution.",
     "metrics": [
-      { "value": "175+", "label": "LeetCode problems" },
-      { "value": "0%", "label": "answer leakage" },
-      { "value": "$0", "label": "infra cost to run" }
+      {
+        "value": "175+",
+        "label": "LeetCode problems"
+      },
+      {
+        "value": "14",
+        "label": "algorithmic patterns"
+      },
+      {
+        "value": "3",
+        "label": "hint levels"
+      }
     ],
-    "tags": ["Python", "FastAPI", "Qdrant", "RAG", "SQLite + JWT", "Tesseract OCR", "Docker"],
+    "tags": [
+      "Python",
+      "FastAPI",
+      "Qdrant",
+      "RAG",
+      "SQLite + JWT",
+      "Tesseract OCR",
+      "Docker"
+    ],
     "repo": "https://github.com/adityaamitra/AlgoSensei-GenAI",
     "demo": "https://adityaamitra-algosensei.hf.space",
     "demoLabel": "Live demo",
     "extraLinks": [
-      { "href": "https://youtu.be/DngHH4ujmcY", "label": "Demo video" }
+      {
+        "href": "https://youtu.be/DngHH4ujmcY",
+        "label": "Demo video"
+      }
     ],
     "caseStudy": {
-      "intro": "Every DSA prep tool either solves the problem for you or gives vague encouragement. ChatGPT hands you the answer in thirty seconds, and editorials walk you through the solution before you've had time to think. AlgoSensei lives in the gap between \"I'm stuck\" and \"I looked up the answer\", giving you the minimum hint needed to make progress.",
+      "intro": "When a student is stuck on Two Sum, naming the right data structure can spoil the exercise. AlgoSensei starts with a question about the numbers and offers more guidance as the student progresses.",
       "sections": [
         {
           "heading": "The leakage gate",
           "paragraphs": [
-            "The core architectural decision is a two-stage safety check that runs on every response. Stage one is regex: scan for direct algorithm names and solution-shaped phrases. Stage two is semantic: a similarity check against a library of \"direct reveal\" patterns. If either stage flags the response, the system discards it and regenerates, up to three times.",
-            "This isn't a prompt instruction you can talk your way around. It's enforced in code. Measured across all 175 problems and every hint level, the leakage rate is 0%."
+            "The main hint path scans for named algorithms, code fragments and other explicit giveaways. A model can then review the meaning of candidates that passed the rules. If all three attempts are rejected, the tutor uses a prepared question.",
+            "There are limits to what these checks catch. For instance, if the semantic check fails to run, a hint that passed the rules may still reach the learner. The engineering post explains how I would test for this."
           ]
         },
         {
@@ -183,25 +274,74 @@
         {
           "heading": "Beyond hints",
           "paragraphs": [
-            "A Tesseract OCR pipeline turns any LeetCode screenshot into a live tutoring session. Code analysis takes your current attempt and asks one targeted question about where it breaks down. Auth is SQLite + PBKDF2 + JWT with no external service, tracking progress across all 14 patterns. The LLM client is provider-agnostic (OpenRouter or OpenAI), and the whole app ships as a Docker container on Hugging Face Spaces.",
-            "Total cost to run: $0. OpenRouter free tier, Qdrant free tier, local embeddings, local OCR."
+            "Tesseract extracts text from screenshots. Students can also submit an attempt and get a question about their code. SQLite stores progress, and Docker packages the application for deployment."
           ]
         }
       ]
-    }
+    },
+    "shortTitle": "AlgoSensei",
+    "summary": "A coding tutor that gives one hint at a time and checks for accidental answers."
+  },
+  {
+    "id": "orbitloom",
+    "title": "Orbitloom",
+    "period": "2026 · In development",
+    "description": "A local automation project for Mac and iPhone. The goal is to let an AI propose an action while the user keeps control of what runs.",
+    "tags": [
+      "Python",
+      "FastAPI",
+      "LifeGuard"
+    ],
+    "metrics": [],
+    "repo": "https://github.com/adityaamitra/orbitloom",
+    "caseStudy": {
+      "intro": "What should happen between an AI suggesting an action and a computer carrying it out? Orbitloom explores that boundary with a separate approval layer called LifeGuard.",
+      "sections": [
+        {
+          "heading": "Where approval fits",
+          "paragraphs": [
+            "The design separates proposing, validating and authorizing a specific action. If the requested arguments change after review, the earlier approval should no longer apply."
+          ]
+        },
+        {
+          "heading": "Project status",
+          "paragraphs": [
+            "This is a work in progress. The repository includes API routes and tests for authentication and approvals. Passkey authorization, isolated execution and device integrations are design goals."
+          ]
+        }
+      ]
+    },
+    "order": 4
   },
   {
     "id": "multi-agent-productivity-assistant",
-    "order": 4,
+    "order": 5,
     "title": "Multi-Agent Personal Productivity Assistant",
     "period": "2026",
     "description": "A multi-agent CrewAI system with 6 specialized agents and 5 custom Python tools that turns a raw task list into Eisenhower-scored priorities, a time-blocked weekly schedule, meeting prep packages, and a 30-day roadmap, streamed live to a Flask dashboard over SSE.",
     "metrics": [
-      { "value": "6", "label": "specialized agents" },
-      { "value": "5", "label": "custom Pydantic tools" },
-      { "value": "~$0.02", "label": "per full run" }
+      {
+        "value": "6",
+        "label": "specialized agents"
+      },
+      {
+        "value": "5",
+        "label": "custom Pydantic tools"
+      },
+      {
+        "value": "~$0.02",
+        "label": "per full run"
+      }
     ],
-    "tags": ["Python", "CrewAI", "Flask", "Pydantic", "LiteLLM", "SQLite", "SSE"],
+    "tags": [
+      "Python",
+      "CrewAI",
+      "Flask",
+      "Pydantic",
+      "LiteLLM",
+      "SQLite",
+      "SSE"
+    ],
     "repo": "https://github.com/adityaamitra/Multi-Agent-Personal-Productivity-Assistant",
     "demo": null,
     "demoLabel": null,
@@ -233,16 +373,31 @@
   },
   {
     "id": "dqn-atari-freeway",
-    "order": 5,
+    "order": 6,
     "title": "Deep Q-Learning on Atari Freeway",
     "period": "2025",
     "description": "A DQN agent trained from scratch on ALE/Freeway-v5 with no rules and no instructions, just a +1 reward per crossing. Implements the full Mnih et al. 2015 architecture in PyTorch and reaches 73% of human-level performance after 5,000 episodes on a free Kaggle T4 GPU.",
     "metrics": [
-      { "value": "73%", "label": "of human-level play" },
-      { "value": "21.67", "label": "crossings / episode" },
-      { "value": "1.69M", "label": "network parameters" }
+      {
+        "value": "73%",
+        "label": "of human-level play"
+      },
+      {
+        "value": "21.67",
+        "label": "crossings / episode"
+      },
+      {
+        "value": "1.69M",
+        "label": "network parameters"
+      }
     ],
-    "tags": ["PyTorch", "Gymnasium", "ALE / Atari", "DQN", "Kaggle GPU"],
+    "tags": [
+      "PyTorch",
+      "Gymnasium",
+      "ALE / Atari",
+      "DQN",
+      "Kaggle GPU"
+    ],
     "repo": "https://github.com/adityaamitra/LLM-Agents-Deep-Q-Learning-with-Atari-Game-Freeway-",
     "demo": "https://www.kaggle.com/code/mitraditya123/freeway",
     "demoLabel": "Kaggle notebook",
@@ -274,16 +429,33 @@
   },
   {
     "id": "med-llama-medical-qa",
-    "order": 6,
+    "order": 7,
     "title": "Med-Llama: Medical Q&A with a Fine-Tuned LLM",
     "period": "2025",
     "description": "Llama-3.2-1B-Instruct fine-tuned on the MedQuAD medical Q&A dataset with LoRA/PEFT, training under 1% of the model's parameters on a free Kaggle T4. Evaluated with ROUGE against the base model, with automatic medical disclaimers baked into every response.",
     "metrics": [
-      { "value": "+31.5%", "label": "ROUGE-1 vs base" },
-      { "value": "0.9%", "label": "of params trained" },
-      { "value": "500", "label": "training steps on T4" }
+      {
+        "value": "+31.5%",
+        "label": "ROUGE-1 vs base"
+      },
+      {
+        "value": "0.9%",
+        "label": "of params trained"
+      },
+      {
+        "value": "500",
+        "label": "training steps on T4"
+      }
     ],
-    "tags": ["Python", "PyTorch", "LoRA / PEFT", "Hugging Face", "Llama 3.2", "Gradio", "ROUGE"],
+    "tags": [
+      "Python",
+      "PyTorch",
+      "LoRA / PEFT",
+      "Hugging Face",
+      "Llama 3.2",
+      "Gradio",
+      "ROUGE"
+    ],
     "repo": "https://github.com/adityaamitra/Medical-Question-Answering-System-with-Fine-tuned-LLM",
     "demo": null,
     "demoLabel": null,

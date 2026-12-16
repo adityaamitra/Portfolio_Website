@@ -6,83 +6,45 @@ A fast, dependency-free personal portfolio built with vanilla HTML, CSS, and Jav
 
 ---
 
-## Features
+## Portfolio tour
 
-- **Single-column scroll** — fixed top nav with scroll-spy and a reading-progress bar; below 860px it collapses to a slide-down menu, with a back-to-top button once you're past the hero.
-- **Data-driven projects** — project cards render from [`data/projects.json`](data/projects.json), each with metrics, tech tags, links, and a full case study (sourced from the project READMEs) shown in a modal. If the fetch fails, the section falls back to a card pointing at GitHub.
-- **Interactive terminal** — press `` ` `` (or the `>_` button) for a shell with `help`, `projects`, `open <n>`, `source`, `matrix`, and a table-tennis easter egg.
-- **Motion** — hero name rises letter by letter, section titles decode out of scrambled glyphs, project terminals type themselves out on scroll, the experience timeline draws itself as you read, plus card spotlights, button shine/ripple, and a spark burst on "copy email". Every one of these is disabled under `prefers-reduced-motion`.
-- **Accessibility** — AA contrast throughout, focus-trapped overlays with focus restore, visible focus rings, 44px touch targets, skip link.
-- **SEO ready** — Open Graph tags and JSON-LD `Person` schema.
-- **A hero that costs one image** — the portrait sits in a rounded gradient frame over a
-  deep CSS gradient with two soft lights in it. No background photograph, so the only thing
-  the hero downloads is the portrait itself.
-- **Fully static** — no build step, no framework, no dependencies beyond Google Fonts.
+Serve the repository root with a static web server. No compile step or API keys are required. The standalone HTML file supplied separately has embedded assets and repository data for offline review.
 
-## Structure
+- The pixel art is an illustration of Boston at dusk. The clock uses America/New_York local time, independently of the illustration.
+- index.html holds the public profile, résumé link, experience, recommendations, contact details and page structure.
+- portfolio.css and overlays.css control the layout. The two WebP illustrations are local. The project covers use three equal panels of a single spritesheet. Local Inter and Manrope fonts include their licenses.
+- portfolio.js contains the three original interactive samples and the project grid. These are local demonstrations, independent of the live applications. The sample workflow cannot send messages.
+- extras.js preserves the terminal, table tennis, case studies, lightbox and traffic attribution. Use the backtick key to open the terminal and type help.
+- data/projects.json contains curated project information, case studies and links. ByteScroll, SomethingAI and AlgoSensei are featured by ID. More projects contains the remaining entries, including Orbitloom.
+- github.js refreshes the additional list when More projects is first opened. It reads public GitHub metadata with no access token. The local data/github.json snapshot is available during an outage.
+- To opt in an additional public project, add the GitHub topic named `portfolio` to an original, unarchived adityaamitra repository. Authored entries remain independent of the metadata feed. Update the snapshot during a portfolio refresh. See AGENTS.md.
 
-```
-portfolio/
-├── index.html               # Entire site (HTML + CSS + JS)
-├── data/projects.json       # Project data + case-study content
-├── images/                  # Hero portrait + project screenshots
-├── Aditya_Mitra_Resume.pdf  # Resume served by the site
-├── 404.html
-├── robots.txt, sitemap.xml
-└── README.md
-```
+## Toolkit and writing
 
-## Sections
+The skills in index.html include a category, a color, a project or experience reference and a short example. The selectors in portfolio.js connect those examples to blog posts, project repositories and sections. The inline brand icons are from Simple Icons 16.41.0 under CC0. See SIMPLE-ICONS-LICENSE.md. Custom line icons represent SQL, AWS and retrieval.
 
-Home · About · What I build · Experience · Skills · Projects · References · Contact
+The deployed blog is static HTML with search and local examples in journal.js. To edit an article, update its Markdown file in posts. A new post needs a unique lowercase filename, a one-line JSON header following the existing examples and a body with level-two headings. The filename becomes the URL slug. The optional interactive placeholder connects to the matching exercise in journal.js. Use a verified Git revision and paths for the code references. Only use trusted, reviewed Markdown because the generator accepts HTML.
 
-## Editing projects
+Run these commands from the website root when updating posts, the shared header or the footer. Python and Markdown are needed only for editing.
 
-Each entry in `data/projects.json` supports:
-
-```jsonc
-{
-  "id": "slug",
-  "order": 1,
-  "cardArt": "terminal",           // optional - force the terminal even with screenshots
-  "title": "...",
-  "period": "2025 — Present",
-  "description": "Card blurb",
-  "metrics": [{ "value": "175+", "label": "LeetCode problems" }],
-  "tags": ["Python", "FastAPI"],
-  "repo": "https://github.com/...",
-  "demo": "https://...",            // optional
-  "demoLabel": "Live demo",         // optional
-  "extraLinks": [{ "href": "...", "label": "Demo video" }],
-  "screenshots": [                  // optional - enables the gallery + lightbox
-    { "src": "/images/<id>/shot.jpg", "w": 946, "h": 2048,
-      "caption": "Short caption", "alt": "Described for screen readers" }
-  ],
-  "caseStudy": {                    // optional - enables the modal
-    "intro": "...",
-    "sections": [{ "heading": "...", "paragraphs": ["..."] }]
-  }
-}
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install Markdown==3.9
+.venv/bin/python scripts/build_blog.py
 ```
 
-Cards render in `order`. `demo`, `demoLabel`, `screenshots` and `caseStudy` can be
-`null` or omitted, and the card degrades to repo link only.
+Save the generated blog directory, index.html and sitemap.xml along with the Markdown sources. Check each post locally. The generator updates the list and pages for current posts. Remove the old generated subdirectory if you rename or remove a post.
 
-**Card art:** a project with `screenshots` shows the first one. Everything else falls
-back to a hand-written mini terminal from the `VISUALS` map in `index.html`, keyed by
-project id, so the grid never shows an empty frame. A screenshot that fails to load
-swaps itself for a terminal too. Set `"cardArt": "terminal"` to keep the terminal on
-the card even when the project has screenshots. The gallery in the modal still shows
-all of them. Cards show the first two `metrics`, clamp the
-description to four lines and cap tags at five, so a row stays level. The case study
-modal shows all of them.
+## Footer visits
 
-**Copy rule:** no em dashes and no semicolons anywhere in site copy.
+The shared.js script uses the existing Abacus namespace on the two listed Vercel domains. It attempts one increment per browser tab session and reads the count on later page views. A cloned tab may inherit that session. Blocked storage or failed requests can undercount. Reloading a page, navigating between articles or trying the offline preview does not generate another hit. This is an approximate visit count and cannot identify distinct people.
+
+Local and standalone previews show the read-only snapshot from December 15, 2026. If the service is unavailable, the site labels the last saved value as cached or keeps the dated snapshot. When updating that snapshot, read the existing count using the get endpoint, update the value and date in index.html and the cache floor in shared.js, then regenerate the blog. Check the host allowlist if you change the deployment domain.
 
 ## Local preview
 
 ```bash
-python3 -m http.server 8000
+python3 -m http.server 8000 --bind 127.0.0.1
 # open http://localhost:8000
 ```
 
@@ -160,33 +122,16 @@ the next person.
 
 Static site — deploys as-is on Vercel, Netlify, or GitHub Pages.
 
-## Design
-
-- **Fonts:** Space Grotesk (display) + Inter (body) + JetBrains Mono (labels, tags)
-- **Hero scene:** no photograph. Two soft radial lights over a deep linear gradient, so the
-  framed portrait is the only thing competing for attention. A second layer settles the base
-  into the page so there is no edge above the next section.
-- **Portrait:** `images/aditya.jpg` in a 24px rounded frame with a 1px gradient border, drawn
-  with `mask-composite` so the border is a gradient rather than a colour. A conic gradient
-  travels around it, and the photo floats on a slow alternate loop. Both stop under
-  `prefers-reduced-motion`. The same file serves Open Graph and the JSON-LD schema.
-- **Palette:** `#091422` background, blue `#2f7fff` to cyan `#38bdf8` accents, `#63a4ff` for
-  links and terminal output. One blue family runs through the nav, the hero scene, the skyline
-  above the footer and the two canvas easter eggs, so nothing reads as borrowed from elsewhere.
-- **Layout:** fixed nav with a centred link row and a Hire me pill, a split hero with the
-  framed portrait on the right, a strip of where I've worked and studied, a scrolling marquee of the stack, a two-column About with a facts card, a 4-up
-  "What I build" row, a timeline whose rail fills as you read, skill bars, a 3-up project grid
-  with numbered cards, quote cards, and a closing band with a city skyline under the call to
-  action.
-- Skill bars carry no percentages on purpose. The `core` badge marks the day-to-day stack
-  instead, since a self-assigned "Python 90%" means nothing to a reader.
-- The logo strip is titled **Where I've worked and studied** and lists only places I have
-  actually been. A row of company logos I have no connection to would read as a credential
-  claim, so there isn't one.
-- Dark only. There's no light theme at the moment.
-
 ## Contact
 
 - Email: mitraditya23@gmail.com
 - LinkedIn: [linkedin.com/in/mitraditya23](https://www.linkedin.com/in/mitraditya23/)
 - GitHub: [github.com/adityaamitra](https://github.com/adityaamitra)
+
+## Animated Boston homepage
+
+The two controls beside the Boston clock switch the scene between sunset and moonlight and pause or resume decorative motion. A visitor can tap the sky or river for a shooting star or water ripples. The sky preference and pause state stay in local storage when available. A reduced-motion preference starts the page still. Visitors can explicitly play the scene while the OS preference keeps entrance and hover transitions disabled.
+
+- motion.js uses transparent canvas layers, one for Boston and one per featured project. Geometry follows the responsive crops of the original artwork. The animation loop skips layers outside the viewport and stops when all layers are offscreen or the tab is hidden.
+- motion.css handles the entrance, hover effects and the timeline path. All text and links remain in the document. The filters and demos are independent of the animation loop.
+- After changing the art, check the train and tower alignment, moon position on narrow displays, and each project's overlay. Test with and without reduced motion. Test both versions of the skyline while paused.

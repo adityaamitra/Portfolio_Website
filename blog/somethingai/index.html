@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When a workflow reads a field that isn’t there | Aditya Mitra</title><meta name="description" content="A Gmail-to-Airtable dry run exposed a subtle difference between a missing field, a string and an empty list.">
+<link rel="canonical" href="https://adityamitra.vercel.app/blog/somethingai/">
+<meta property="og:title" content="When a workflow reads a field that isn’t there"><meta property="og:description" content="A Gmail-to-Airtable dry run exposed a subtle difference between a missing field, a string and an empty list.">
+<meta property="og:image" content="https://adityamitra.vercel.app/images/boston.webp"><meta property="og:url" content="https://adityamitra.vercel.app/blog/somethingai/">
+<meta name="theme-color" content="#0e0e16">
+<link rel="icon" href="/favicon-16.png?v=2" type="image/png" sizes="16x16" />
+<link rel="icon" href="/favicon-32.png?v=2" type="image/png" sizes="32x32" />
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" sizes="any" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" sizes="180x180" />
+<meta name="google-site-verification" content="GgJLbFoo9lLRMgmfBostFbIOF-GZNkzieqhezyiQtoY" />
+
+<!-- Vercel Web Analytics. Cookieless, no personal data, skipped on localhost so the
+     dev console stays clean. Enable it once in the Vercel project dashboard, which is
+     what creates this route. If it ever 404s, the dashboard shows the project's own
+     script path and this src should be changed to match. -->
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  (function () {
+    var h = location.hostname;
+    if (h === 'localhost' || h === '127.0.0.1' || h === '' || h.endsWith('.local')) return;
+    var s = document.createElement('script');
+    s.defer = true;
+    s.src = '/_vercel/insights/script.js';
+    document.head.appendChild(s);
+  })();
+</script>
+<meta property="og:type" content="article"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "When a workflow reads a field that isn\u2019t there", "datePublished": "2026-12-15", "description": "A Gmail-to-Airtable dry run exposed a subtle difference between a missing field, a string and an empty list.", "author": {"@type": "Person", "name": "Aditya Mitra", "url": "https://adityamitra.vercel.app"}, "url": "https://adityamitra.vercel.app/blog/somethingai/"}</script>
+<link rel="stylesheet" href="/portfolio.css"><link rel="stylesheet" href="/journal.css">
+</head><body id="home"><div id="progress-bar" aria-hidden="true"></div><a class="skip" href="#reading">Skip to content</a>
+<header>
+ <div class="wrap top">
+  <a class="wordmark" href="/#home" aria-label="Aditya Mitra, home">
+    <svg width="32" height="26" viewBox="0 0 32 26" fill="currentColor" aria-hidden="true">
+    <path d="M6 0h4v4H6zm16 0h4v4h-4zM10 4h12v3h5v4h4v11h-4v-7h-2v7h-4v-3H11v3H7v-7H5v7H1V11h4V7h5zm-1 7v4h4v-4zm10 0v4h4v-4zM3 22h5v3H3zm21 0h5v3h-5z" fill-rule="evenodd"/></svg>
+    Aditya Mitra
+  </a>
+  <nav id="nav-links" aria-label="Sections">
+    <a href="/#projects">Projects</a><a href="/#skills">Skills</a><a href="/#experience">Education &amp; Experience</a><a href="/blog/" aria-current="page">Blog</a><a href="/#about">About</a><a href="/#contact">Contact</a>
+  </nav>
+  <div class="utilities">
+
+    <a class="resume" href="/Aditya_Mitra_Resume.pdf" target="_blank" rel="noopener">Résumé <svg viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+    <button id="menu" aria-label="Toggle navigation" aria-controls="nav-links" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 17h18"/></svg></button>
+  </div>
+ </div>
+</header>
+<main id="reading"><div class="wrap journal article">
+    <a href="/blog/" class="back">← All articles</a>
+    <div class="article-head somethingai"><div><small>SomethingAI / Workflow engineering</small>
+    <h1>When a workflow reads a field that isn’t there</h1><div class="byline"><img width="36" height="36" alt="" src="/images/aditya.jpg">Aditya Mitra <span>·</span> Dec 15, 2026 <span>·</span> 5 min read</div></div>
+    <span class="illustration" aria-hidden="true"></span></div>
+    <div class="reading-grid">
+     <aside><details class="contents" open><summary>On this page</summary><a href="#a-key-can-be-spelled-correctly-and-still-fail">A key can be spelled correctly and still fail</a><a href="#how-somethingai-follows-a-reference">How SomethingAI follows a reference</a><a href="#why-a-sibling-step-cant-supply-the-value">Why a sibling step can’t supply the value</a><a href="#what-i-would-check-in-the-cleaning-workflow">What I would check in the cleaning workflow</a><a href="#the-next-failure-can-happen-after-a-successful-write">The next failure can happen after a successful write</a><a href="#sources">Source code</a></details><button class="share">Copy article link</button></aside>
+     <article class="prose"><p>I was testing a small automation for a cleaning business in <a href="https://somethingai-eight.vercel.app/" target="_blank" rel="noopener">SomethingAI</a>. A customer emails a request for move-out cleaning. The workflow should read the email, pull out the service, location and preferred time, and create a lead in Airtable.</p>
+<p>It’s a great demo until the workflow tries to read <code>location</code> from a value that has no fields.</p>
+<p>The error came from a reference like this one.</p>
+<pre><code class="language-text">{{steps.step-2.output.location}}
+</code></pre>
+<p>The extraction prompt is a tempting place to start debugging. Had I asked for the right field name? That question matters, but it skips a more basic one. <strong>What value actually crossed the boundary between the two steps?</strong></p>
+<h2 id="a-key-can-be-spelled-correctly-and-still-fail">A key can be spelled correctly and still fail</h2>
+<p>Imagine that the extraction step produced one of the following values. They all look reasonable in a log viewer.</p>
+<pre><code class="language-json">{&quot;location&quot;: &quot;Allston&quot;}
+</code></pre>
+<pre><code class="language-json">&quot;{\&quot;location\&quot;: \&quot;Allston\&quot;}&quot;
+</code></pre>
+<pre><code class="language-json">{&quot;lead&quot;: {&quot;location&quot;: &quot;Allston&quot;}}
+</code></pre>
+<p>The first value is an object. Looking up <code>location</code> returns a string. The second value is itself a string, even though its contents look like an object. The third value is an object with the field one level deeper.</p>
+<p>A person reading the three snippets can recover the same neighborhood from each. A program following one path has three different outcomes. In the second case, the resolver tries to read a property from text. In the third, the first lookup lands on a missing key.</p>
+<p>Try swapping the input below. The examples are deliberately small so the point of failure stays visible.</p>
+<div class="experiment" data-experiment="somethingai"></div>
+
+<h2 id="how-somethingai-follows-a-reference">How SomethingAI follows a reference</h2>
+<p>In the Go worker, the resolver starts with the steps that are available on the current branch. It finds the requested step ID, checks for the output segment, and walks the remaining path one piece at a time.</p>
+<p>An object accepts a field name. An array expects a numeric index. A missing field or an out-of-range index produces a distinct missing-value marker. If there’s another segment to read after that marker, the resolver reports that the path went past a missing value.</p>
+<p>That explains another error I saw during testing.</p>
+<pre><code class="language-text">{{steps.step-1.output.messages.0.id}}
+</code></pre>
+<p>Suppose a search returns an empty list of messages. The list exists. The first element doesn’t. Trying to read its ID is the step that finally fails. A differently shaped dry-run response could also produce this symptom. The error on its own cannot tell me which upstream condition occurred.</p>
+<p>There’s another distinction that matters for integrations. When a missing value is the final result of an object argument, the resolver can leave that argument out. Inside an array, the same missing value becomes a null entry. In ordinary text it can turn into an empty string. That’s why I want the workflow to check required fields explicitly before writing an Airtable record.</p>
+<h2 id="why-a-sibling-step-cant-supply-the-value">Why a sibling step can’t supply the value</h2>
+<p>Consider two branches after a request is classified. One alerts the team about urgent work. The other drafts a routine follow-up. They share the extracted lead. Neither branch should rely on a result computed only in the other branch.</p>
+<p>SomethingAI copies the accessible step map when advancing a branch. A later step can refer to its ancestors, but a step on a sibling branch is outside that scope. Even if the sibling happened to finish first, its output is unavailable.</p>
+<p>I like this rule because it turns a timing question into a graph question. I can inspect the connections and decide whether a reference is valid without knowing which branch the worker visited first.</p>
+<h2 id="what-i-would-check-in-the-cleaning-workflow">What I would check in the cleaning workflow</h2>
+<ol>
+<li>Capture a representative email result with private content removed. Confirm where the list lives and whether the search returned anything.</li>
+<li>Route an empty result to a clean stop before referencing the first message.</li>
+<li>Inspect the value produced by the extraction step. If it is text, parse and validate it at that boundary. If it is an object, check the required field names and types.</li>
+<li>Send incomplete requests to review. A missing address should never quietly become a blank location in a lead record.</li>
+<li>Use a stable message ID to recognize a repeated request before creating another row.</li>
+</ol>
+<p>These are the checks I’d want for this particular integration. A dry run can verify a path only to the extent that its sample output reflects what the upstream tool actually returns.</p>
+<h2 id="the-next-failure-can-happen-after-a-successful-write">The next failure can happen after a successful write</h2>
+<p>Our worker uses PostgreSQL to claim queued runs. A worker selects available rows with <code>FOR UPDATE SKIP LOCKED</code> and moves them into a running state. A second worker can take other rows without waiting on the same claim.</p>
+<p>That handles one kind of duplicate. There’s still a gap between Airtable accepting a row and the worker recording that the step succeeded. If the process stops inside that gap, the database can’t establish whether the remote write happened. The current stale-run logic marks the run failed rather than automatically queuing it again.</p>
+<p>Before replaying an uncertain write, I’d look for the message ID in Airtable. A generated workflow should make it easy to answer two questions at every step. What did it receive? What has it already changed?</p>
+      <section id="sources"><h2>Source code</h2><p>Explore the version discussed here on <a href="https://github.com/Aakarsh911/SomethingAI/tree/f835f0dc5ca97fa2ff930d41d9bf80efc9b17ed6" target="_blank" rel="noopener">GitHub at f835f0d</a>.</p><ul><li><a target="_blank" rel="noopener" href="https://github.com/Aakarsh911/SomethingAI/blob/f835f0dc5ca97fa2ff930d41d9bf80efc9b17ed6/worker/internal/engine/template.go#L63-L207">Reference resolution</a></li><li><a target="_blank" rel="noopener" href="https://github.com/Aakarsh911/SomethingAI/blob/f835f0dc5ca97fa2ff930d41d9bf80efc9b17ed6/worker/internal/engine/execute.go">Worker execution</a></li><li><a target="_blank" rel="noopener" href="https://github.com/Aakarsh911/SomethingAI/blob/f835f0dc5ca97fa2ff930d41d9bf80efc9b17ed6/worker/internal/store/store.go#L202-L263">Claiming and finishing runs</a></li></ul></section>
+      <div class="read-next"><small>READ NEXT</small><a class="entry algosensei" href="/blog/algosensei/"><span class="illustration" aria-hidden="true"></span>
+    <div><small>AlgoSensei <span>· 5 min read</span></small><h3>How much help is too much for a coding tutor?</h3></div><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a></div>
+     </article>
+    </div></div></main>
+<footer class="wrap bottom"><span>© 2026 Aditya Mitra</span><span id="visitor-count" title="Counts visits once per browser tab session"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12-4 22 12Q12 28 2 12Z"/><circle cx="12" cy="12" r="3.4"/></svg><span>Visits <b>1,672</b></span><small>Dec 15, 2026</small></span><a href="#home">Back to top ↑</a></footer>
+<script src="/shared.js"></script><script src="/journal.js"></script></body></html>

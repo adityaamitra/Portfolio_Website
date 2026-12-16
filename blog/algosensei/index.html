@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How much help is too much for a coding tutor? | Aditya Mitra</title><meta name="description" content="Inside AlgoSensei’s hint checks, the fallback path and the limits of a zero-leakage result.">
+<link rel="canonical" href="https://adityamitra.vercel.app/blog/algosensei/">
+<meta property="og:title" content="How much help is too much for a coding tutor?"><meta property="og:description" content="Inside AlgoSensei’s hint checks, the fallback path and the limits of a zero-leakage result.">
+<meta property="og:image" content="https://adityamitra.vercel.app/images/boston.webp"><meta property="og:url" content="https://adityamitra.vercel.app/blog/algosensei/">
+<meta name="theme-color" content="#0e0e16">
+<link rel="icon" href="/favicon-16.png?v=2" type="image/png" sizes="16x16" />
+<link rel="icon" href="/favicon-32.png?v=2" type="image/png" sizes="32x32" />
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" sizes="any" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" sizes="180x180" />
+<meta name="google-site-verification" content="GgJLbFoo9lLRMgmfBostFbIOF-GZNkzieqhezyiQtoY" />
+
+<!-- Vercel Web Analytics. Cookieless, no personal data, skipped on localhost so the
+     dev console stays clean. Enable it once in the Vercel project dashboard, which is
+     what creates this route. If it ever 404s, the dashboard shows the project's own
+     script path and this src should be changed to match. -->
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  (function () {
+    var h = location.hostname;
+    if (h === 'localhost' || h === '127.0.0.1' || h === '' || h.endsWith('.local')) return;
+    var s = document.createElement('script');
+    s.defer = true;
+    s.src = '/_vercel/insights/script.js';
+    document.head.appendChild(s);
+  })();
+</script>
+<meta property="og:type" content="article"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "How much help is too much for a coding tutor?", "datePublished": "2026-12-15", "description": "Inside AlgoSensei\u2019s hint checks, the fallback path and the limits of a zero-leakage result.", "author": {"@type": "Person", "name": "Aditya Mitra", "url": "https://adityamitra.vercel.app"}, "url": "https://adityamitra.vercel.app/blog/algosensei/"}</script>
+<link rel="stylesheet" href="/portfolio.css"><link rel="stylesheet" href="/journal.css">
+</head><body id="home"><div id="progress-bar" aria-hidden="true"></div><a class="skip" href="#reading">Skip to content</a>
+<header>
+ <div class="wrap top">
+  <a class="wordmark" href="/#home" aria-label="Aditya Mitra, home">
+    <svg width="32" height="26" viewBox="0 0 32 26" fill="currentColor" aria-hidden="true">
+    <path d="M6 0h4v4H6zm16 0h4v4h-4zM10 4h12v3h5v4h4v11h-4v-7h-2v7h-4v-3H11v3H7v-7H5v7H1V11h4V7h5zm-1 7v4h4v-4zm10 0v4h4v-4zM3 22h5v3H3zm21 0h5v3h-5z" fill-rule="evenodd"/></svg>
+    Aditya Mitra
+  </a>
+  <nav id="nav-links" aria-label="Sections">
+    <a href="/#projects">Projects</a><a href="/#skills">Skills</a><a href="/#experience">Education &amp; Experience</a><a href="/blog/" aria-current="page">Blog</a><a href="/#about">About</a><a href="/#contact">Contact</a>
+  </nav>
+  <div class="utilities">
+
+    <a class="resume" href="/Aditya_Mitra_Resume.pdf" target="_blank" rel="noopener">Résumé <svg viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+    <button id="menu" aria-label="Toggle navigation" aria-controls="nav-links" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 17h18"/></svg></button>
+  </div>
+ </div>
+</header>
+<main id="reading"><div class="wrap journal article">
+    <a href="/blog/" class="back">← All articles</a>
+    <div class="article-head algosensei"><div><small>AlgoSensei / AI evaluation</small>
+    <h1>How much help is too much for a coding tutor?</h1><div class="byline"><img width="36" height="36" alt="" src="/images/aditya.jpg">Aditya Mitra <span>·</span> Dec 15, 2026 <span>·</span> 5 min read</div></div>
+    <span class="illustration" aria-hidden="true"></span></div>
+    <div class="reading-grid">
+     <aside><details class="contents" open><summary>On this page</summary><a href="#start-with-the-decision-the-learner-still-owns">Start with the decision the learner still owns</a><a href="#read-three-candidate-hints">Read three candidate hints</a><a href="#two-checks-before-a-hint-reaches-the-learner">Two checks before a hint reaches the learner</a><a href="#when-the-evaluator-makes-a-mistake">When the evaluator makes a mistake</a><a href="#what-a-zero-means-in-a-test-report">What a zero means in a test report</a><a href="#the-test-i-care-about-most">The test I care about most</a><a href="#sources">Source code</a></details><button class="share">Copy article link</button></aside>
+     <article class="prose"><p>A student has a list of numbers and a target of nine. They’re stuck. The tutor replies, “Use a hash map.”</p>
+<p>It hasn’t given away a single line of Python. It has still made the most interesting decision for the student.</p>
+<p>I built AlgoSensei around a different kind of intervention. If the student is looking at a two, I’d rather ask, “What other value would make nine?” Once they say seven, the next question can be about remembering values they have already seen. The student gets to make the leap from arithmetic to a data structure.</p>
+<h2 id="start-with-the-decision-the-learner-still-owns">Start with the decision the learner still owns</h2>
+<p>The useful amount of help depends on where the student stopped. Someone who can’t restate the problem needs a smaller example. Someone who already wrote a pair of nested loops might benefit from a question about repeated comparisons. Someone who has the right idea but a failing test needs a trace.</p>
+<p>In AlgoSensei’s hint path, the problem title and algorithmic pattern help retrieve relevant material. The tutor can also include the student’s context and excerpts from previous hints. The hint level increases up to three when the caller hasn’t chosen an explicit level.</p>
+<p>That makes it possible to build on the last exchange. It also means the generator has access to information that would spoil the exercise if it repeated it verbatim.</p>
+<h2 id="read-three-candidate-hints">Read three candidate hints</h2>
+<p>For this little exercise, assume the learner is trying to discover how to avoid comparing every pair of elements. Which response would you send first?</p>
+<div class="experiment" data-experiment="algosensei"></div>
+
+<p>The first question I ask during review is simple. After receiving this hint, what work does the student still have to do? A hint can be accurate, concise and perfectly phrased while leaving the learner with nothing but transcription.</p>
+<h2 id="two-checks-before-a-hint-reaches-the-learner">Two checks before a hint reaches the learner</h2>
+<p>The first check looks for recognizable patterns. It can flag named algorithms, instructions to use particular data structures, code fragments and certain complexity claims. It runs locally and provides a reason for rejecting a candidate.</p>
+<p>This is useful when a response says “use a hash map.” It’s much less useful when the response describes the same strategy without using any of the phrases the rules recognize. For that reason, a candidate that clears the initial rules can go through a second check that asks a model to assess its meaning.</p>
+<p>Here’s a simplified version of the control flow in the main hint path.</p>
+<pre><code class="language-text">retrieve context once
+for up to three candidate hints:
+    generate a hint
+    reject explicit giveaways
+    check the meaning of remaining candidates
+    if accepted, return the hint
+use a short fallback question
+</code></pre>
+<p>One detail worth calling out is the retry budget. The default limit allows three generation attempts in total. If all three candidates fail, the tutor substitutes a prepared question. That cap keeps an unlucky prompt from triggering an open-ended series of expensive requests.</p>
+<h2 id="when-the-evaluator-makes-a-mistake">When the evaluator makes a mistake</h2>
+<p>I see two opposite failure modes. A rule might object to a data structure the student had already proposed. In that case a useful explanation gets blocked. Or a hint might walk the student through the entire algorithm in everyday language, leaving no obvious keyword for a rule to catch.</p>
+<p>The second model helps with that last case, but the implementation has an important limitation. If the semantic check raises an exception, the current path records no detected leak for that check. A candidate that passed the rules can still reach the learner. Some other tutor paths, including the first hint from a screenshot, call the rules alone.</p>
+<p>If I were revising the evaluator, I’d give it three outcomes. A candidate can pass, fail or remain unverified. For an unverified result, I’d return a prepared question and record why that happened. That change would make it easier to separate model quality from evaluator availability.</p>
+<h2 id="what-a-zero-means-in-a-test-report">What a zero means in a test report</h2>
+<p>AlgoSensei covers more than 175 problems across 14 patterns. A zero-leakage result on a test set is meaningful only when the reader knows which responses were checked, how a leak was defined and whether anyone reviewed the accepted hints independently.</p>
+<p>There’s a subtle measurement issue in the code. The session counter increases when the generator exhausts its attempts and uses a fallback. A first draft that fails and a second draft that passes count as one final hint without a fallback. A bad response that slips through both checks also won’t increment that counter.</p>
+<p>I’d track at least four numbers separately.</p>
+<ul>
+<li><strong>Rejected drafts</strong> tell me how often the generator needs correction.</li>
+<li><strong>Fallbacks</strong> tell me how often the learner receives a generic question.</li>
+<li><strong>Unverified judgments</strong> reveal evaluator failures.</li>
+<li><strong>Human-reviewed spoilers</strong> estimate what actually reached students.</li>
+</ul>
+<h2 id="the-test-i-care-about-most">The test I care about most</h2>
+<p>After a guided problem, I’d give the learner a different task with the same underlying decision. For example, a test runner receives a stream of execution IDs. How could it detect a repeated ID without comparing each new arrival with every previous one?</p>
+<p>If the learner can explain what to remember, select a suitable representation and defend the tradeoff, the tutor helped them acquire a skill. That’s the outcome I want to measure next.</p>
+      <section id="sources"><h2>Source code</h2><p>Explore the version discussed here on <a href="https://github.com/adityaamitra/AlgoSensei-GenAI/tree/ed182b530d72cbdfc42db78291c6fb57c50d9cfa" target="_blank" rel="noopener">GitHub at ed182b5</a>.</p><ul><li><a target="_blank" rel="noopener" href="https://github.com/adityaamitra/AlgoSensei-GenAI/blob/ed182b530d72cbdfc42db78291c6fb57c50d9cfa/engine/tutor.py#L148-L225">Hint generation loop</a></li><li><a target="_blank" rel="noopener" href="https://github.com/adityaamitra/AlgoSensei-GenAI/blob/ed182b530d72cbdfc42db78291c6fb57c50d9cfa/engine/leakage_gate.py#L14-L98">Rule and semantic checks</a></li><li><a target="_blank" rel="noopener" href="https://github.com/adityaamitra/AlgoSensei-GenAI/blob/ed182b530d72cbdfc42db78291c6fb57c50d9cfa/evaluation/evaluator.py">Evaluation code</a></li></ul></section>
+      <div class="read-next"><small>READ NEXT</small><a class="entry bytescroll" href="/blog/bytescroll/"><span class="illustration" aria-hidden="true"></span>
+    <div><small>ByteScroll <span>· 5 min read</span></small><h3>What should ByteScroll show you tomorrow?</h3></div><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a></div>
+     </article>
+    </div></div></main>
+<footer class="wrap bottom"><span>© 2026 Aditya Mitra</span><span id="visitor-count" title="Counts visits once per browser tab session"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12-4 22 12Q12 28 2 12Z"/><circle cx="12" cy="12" r="3.4"/></svg><span>Visits <b>1,672</b></span><small>Dec 15, 2026</small></span><a href="#home">Back to top ↑</a></footer>
+<script src="/shared.js"></script><script src="/journal.js"></script></body></html>

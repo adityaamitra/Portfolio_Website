@@ -1,0 +1,84 @@
+/* Boston at dusk. The original illustration stays in place under both skies. */
+.landscape{overflow:hidden;isolation:isolate}
+.nightfall,.skyline,.cover canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.nightfall{
+ background:linear-gradient(180deg,#404b85 0%,#3744ad 33%,#5146b3 49%,#6652c3 61%,#c0baef 72%,#8081e8 80%,#686ac7);
+ mix-blend-mode:multiply;opacity:var(--night,0)
+}
+.skyline,.cover canvas{image-rendering:pixelated}
+.scene-controls{position:absolute;right:44px;bottom:22px;display:flex;align-items:center;gap:6px}
+.scene-controls .local,.scene-controls button{position:static;display:flex;align-items:center;justify-content:center;height:38px;box-sizing:border-box;background:#090b20d9;backdrop-filter:blur(10px);border:1px solid #ffffff32;border-radius:8px;color:#f7f6ff;padding:0 .8rem}
+.scene-controls button{font-size:.79rem;gap:.45rem;font-weight:560}
+.scene-controls button svg{width:16px;height:16px}
+.scene-controls #change-motion{width:38px;padding:0}
+#change-sky svg{color:#d4c8ff}
+#change-sky .sun-icon{color:#ffbe84}
+#change-motion .play-icon{fill:currentColor}
+#change-motion .pause-icon{stroke-width:3.4}
+.scene-controls button:hover{background:#272341;border-color:#ffffff91}
+.hero:not(.after-dark) .sun-icon,.after-dark .moon-icon,html:not(.still) .play-icon,.still .pause-icon{display:none}
+.after-dark{--accent:#c8b2ff}
+.after-dark .local svg{color:var(--accent)}
+.after-dark .primary:hover{background:#dacaff}
+.intro .primary,.intro h1 span,.local svg{transition:color .8s,background-color .65s,box-shadow .35s}
+.cover canvas{inset:-1%;width:102%;height:102%;transition:transform .4s}
+.cover:hover canvas{transform:scale(1.045)}
+.cover:focus-visible span{border-color:var(--tone)}
+@media(max-width:1060px){.scene-controls{right:30px;bottom:17px}}
+@media(max-width:650px){
+ .scene-controls{right:16px;bottom:8px;gap:5px}
+ .splash{padding-bottom:clamp(251px,61vw,320px)}
+ .scene-controls .local,.scene-controls button{height:36px;padding:0 .62rem}
+ .scene-controls button{font-size:.74rem;gap:.32rem}
+ .scene-controls #change-motion{width:36px}
+}
+@media(max-width:370px){
+ .scene-controls{right:12px}
+ .scene-controls .local{padding-inline:.45rem;font-size:.65rem}
+ .scene-controls button{padding-inline:.55rem}
+}
+@media(min-width:851px){
+ nav a{position:relative}
+ nav a:after{content:"";position:absolute;inset:auto 0 0;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .24s}
+ nav a:hover:after,nav a:is(.in-view,:focus-visible):after{transform:scaleX(1)}
+ nav a.in-view{color:var(--accent)}
+}
+@keyframes arrive{from{opacity:.12;translate:0 13px}to{opacity:1;translate:0 0}}
+@keyframes power-on{0%{opacity:.25;scale:.87}55%{scale:1.045}100%{opacity:1;scale:1}}
+@keyframes signal{0%,15%{box-shadow:0 0 0 3px #53dba42e,0 0 10px #61ffc580}88%,100%{box-shadow:0 0 0 10px #53dba400,0 0 13px #61ffc52e}}
+@keyframes jump{0%,100%{translate:0 0;rotate:0deg}38%{translate:0 -5px;rotate:-9deg}72%{translate:0 0;rotate:5deg}}
+@keyframes appear{from{opacity:.3;translate:0 9px}to{opacity:1;translate:0 0}}
+@keyframes bump{0%,100%{scale:1}40%{scale:1.2}}
+@media(prefers-reduced-motion:no-preference){
+ .intro-ready .intro>*{animation:arrive .6s cubic-bezier(.17,.8,.2,1) both}
+ .intro-ready .intro h1{animation-delay:.07s}
+ .intro-ready .intro p{animation-delay:.14s}
+ .intro-ready .intro .actions{animation-delay:.21s}
+ .intro-ready .scene-controls{animation:arrive .58s .25s both}
+ .moving .status i{animation:signal 2.6s .5s infinite ease-out}
+ .moving .wordmark:hover svg,.moving .wordmark:focus-visible svg{animation:jump .5s steps(8)}
+ .moving .primary,.moving .icon-link,.moving .resume svg,.moving .primary svg,.moving .quiet svg,.moving .source,.moving .tool svg{transition:translate .24s,scale .25s,color .25s,background-color .6s,box-shadow .3s}
+ .moving .primary:hover{translate:0 -2px;box-shadow:0 6px 24px color-mix(in srgb,var(--accent) 23%,transparent)}
+ .moving .primary:hover svg{translate:0 3px}
+ .moving :is(.resume,.quiet):hover svg{translate:2px -2px}
+ .moving :is(.source,.icon-link):hover{translate:0 -3px}
+ .moving .tool:is(:hover,:focus-visible) svg{scale:1.12;translate:0 -1px}
+ .moving .feature{transition:translate .34s,border-color .3s,box-shadow .35s}
+ .moving .feature:is(:focus-within,:hover){translate:0 -5px;border-color:color-mix(in srgb,var(--tone) 64%,#151626);box-shadow:0 13px 32px #03030c66,0 0 25px color-mix(in srgb,var(--tone) 10%,transparent)}
+ .moving .entry .illustration{transition:translate .3s,box-shadow .3s}
+ .moving .entry:hover .illustration{translate:0 -3px;box-shadow:0 5px 17px color-mix(in srgb,var(--tone) 17%,transparent)}
+ .moving #example>*{animation:appear .32s ease-out both}
+ .moving #example .tool-title svg,.moving .tool[aria-pressed=true] svg{animation:power-on .4s both}
+ .moving .milestone:before,.moving .milestone svg{transition:box-shadow .4s,border-color .4s,filter .4s}
+ .moving .passed .milestone:before{border-color:var(--mark);box-shadow:0 0 20px color-mix(in srgb,var(--mark) 18%,transparent)}
+ .moving .passed .milestone svg{filter:drop-shadow(0 0 6px color-mix(in srgb,var(--mark) 35%,transparent));animation:bump .48s ease-out}
+ .moving .milestone .trail{display:block;position:absolute;width:2px;left:calc(50% - 1px);top:var(--size);bottom:0;background:linear-gradient(var(--mark),var(--next));transform-origin:top;transform:scaleY(var(--travel,0));z-index:1}
+ .moving .milestone .spark{position:absolute;top:calc(var(--size) + (100% - var(--size)) * var(--travel,0));width:6px;height:6px;background:#fff9e3;box-shadow:0 0 9px 2px var(--mark);z-index:2;opacity:var(--traveling,0)}
+ .moving .modal-overlay.open .modal,.moving #demo[open]{animation:appear .26s ease-out}
+}
+.still{scroll-behavior:auto}
+.still *, .still *:before,.still *:after{animation:none!important;transition:none!important}
+.still .cover:hover:before,.still .cover:hover canvas,.still .tool:hover,.still .entry:hover .go{transform:none}
+@media(prefers-reduced-motion:reduce){
+ .cover:hover:before,.cover:hover canvas,.tool:hover,.entry:hover .go{transform:none}
+}
