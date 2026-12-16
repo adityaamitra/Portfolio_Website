@@ -130,8 +130,9 @@ Static site — deploys as-is on Vercel, Netlify, or GitHub Pages.
 
 ## Animated Boston homepage
 
-The two controls beside the Boston clock switch the scene between sunset and moonlight and pause or resume decorative motion. A visitor can tap the sky or river for a shooting star or water ripples. The sky preference and pause state stay in local storage when available. A reduced-motion preference starts the page still. Visitors can explicitly play the scene while the OS preference keeps entrance and hover transitions disabled.
+The skyline defaults to Boston time (America/New_York). Open the weather button next to the clock to preview a time of day, weather, or both. **Use live Boston** or reload to clear manual choices. The clock always displays Boston time.
 
-- motion.js uses transparent canvas layers, one for Boston and one per featured project. Geometry follows the responsive crops of the original artwork. The animation loop skips layers outside the viewport and stops when all layers are offscreen or the tab is hidden.
-- motion.css handles the entrance, hover effects and the timeline path. All text and links remain in the document. The filters and demos are independent of the animation loop.
-- After changing the art, check the train and tower alignment, moon position on narrow displays, and each project's overlay. Test with and without reduced motion. Test both versions of the skyline while paused.
+- `boston.js` reads the current weather code, temperature and daily sunrise and sunset from [Open-Meteo](https://open-meteo.com/) for fixed Boston coordinates. The browser requests no GPS access. The visible page checks Boston time every minute and refreshes weather every 15 minutes. A failed request retries after five minutes. Saved conditions expire after an hour, then the scene shows a clear sky with a **Time only** label. When sunrise and sunset are missing, seasonal estimates keep the lighting working.
+- `motion.js` draws the skyline, train, water and featured project animations. Tap the sky or river for a shooting star or ripples. Animation stops when offscreen, hidden or paused. The pause preference is saved when storage is available. Reduced motion starts the page still and skips crossfades.
+- `motion.css` styles the controls, entrance animations, hover effects and timeline. The illustration, content and links remain visible without the animation.
+- When changing the Boston art, update the 1452 × 484 skyline outline in `boston.js` and check train, moon and tower alignment on mobile and desktop. Test the scene picker with paused motion, a blocked weather request and the live feed.

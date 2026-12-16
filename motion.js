@@ -4,7 +4,6 @@
   const hero=document.querySelector('.hero');
   const scene=hero.querySelector('.landscape');
   const sky=scene.querySelector('canvas');
-  const skySwitch=document.querySelector('#change-sky');
   const playSwitch=document.querySelector('#change-motion');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const clamp=v=>Math.max(0,Math.min(1,v));
@@ -17,7 +16,8 @@
   function read(pref){try{return localStorage.getItem(key+pref)==='1'}catch{return false}}
   function save(pref,v){try{localStorage.setItem(key+pref,v?'1':'0')}catch{}}
   let paused=reduced.matches||read('paused');
-  let night=Number(read('night')),target=night;
+  const boston=BostonSky.create(hero);
+  scene.style.setProperty('--night',boston.state.phase==='night'?1:0);
   const stars=make(132,()=>[492+random()*912,8+random()*166,random()*tau,.6+random()*1.8]);
   const lamps=make(93,()=>[680+random()*770,random(),random()*tau]);
   const lights=make(74,()=>[1168+Math.floor(random()*11)*6,127+Math.floor(random()*22)*7,random()*tau]);
@@ -115,45 +115,47 @@
   let comet=null;
   function city(c,t){
     // Lights are placed in a single 1452 x 484 coordinate system for the artwork.
-    if(night>0){
-      // A local twilight gradient hides the setting disc, fading into the cloud colors.
-      const shade=c.createRadialGradient(876,281,24,876,281,87);
-      shade.addColorStop(0,'#523267');
-      shade.addColorStop(.35,'rgba(72,46,105,.75)');
-      shade.addColorStop(1,'rgba(49,35,92,0)');
-      c.globalAlpha=night;c.fillStyle=shade;c.fillRect(783,190,186,96);
-      moon(c,night);
-    }
-    for(const [x,y,p,s] of stars){
-      if(y>(x>1145?79:x>1000?123:165)||x>1340&&y>38)continue;
-      const v=(.5+.5*Math.sin(t*s+p))**3;
-      const a=clamp((x-517)/150)*(.47+.53*night);
-      rect(c,x,y,2,2,'#e6ecff',(.28+.68*v)*a);
-      if(s>1.97&&v>.42){
-        glow(c,x,y,11,'174,207,255',v*a*.6);
-        sparkle(c,x,y,r(5*v),v*a);
+    const {phase,weather}=boston.state;
+    const night=phase==='night'?1:0;
+    const evening=night||phase==='sunset';
+    const clear=weather==='clear'||weather==='partly';
+    const dim=weather==='partly' ? .42 : 1;
+    boston.paint(c,t);
+    if(night&&clear)moon(c,night*dim);
+    if(evening&&clear){
+      for(const [x,y,p,s] of stars){
+        if(y>(x>1145?79:x>1000?123:165)||x>1340&&y>38)continue;
+        const v=(.5+.5*Math.sin(t*s+p))**3;
+        const a=clamp((x-517)/150)*(.47+.53*night)*dim;
+        rect(c,x,y,2,2,'#e6ecff',(.28+.68*v)*a);
+        if(s>1.97&&v>.42){
+          glow(c,x,y,11,'174,207,255',v*a*.6);
+          sparkle(c,x,y,r(5*v),v*a);
+        }
       }
+      meteor(c,t+.22,1098,9,9.2);
+      meteor(c,t+5.1,933,6,13.7);
     }
-    meteor(c,t+.22,1098,9,9.2);
-    meteor(c,t+5.1,933,6,13.7);
     if(comet)meteor(c,Math.min(2,t-comet.at),comet.x+111,comet.y-39,10);
     const beacon=.5+.5*Math.cos(t*2.45);
     glow(c,1204,31,14,'255,53,84',beacon*.9);
     rect(c,1203,30,3,3,'#ffe1ab',beacon);
-    for(const [x,y,p] of lights){
-      const v=clamp((Math.sin(t*.54+p+x)+.2)*1.6);
-      rect(c,x,y-(x-1167)*.13,3,2,'#ffda8c',v*(.56+night*.4));
-    }
-    for(const [x,h,p] of lamps){
-      const y=x>1090?317+.000258*(1453-x)**2-5:335+h*16;
-      const v=.5+.5*Math.sin(p+t*1.8);
-      if(h<.3)glow(c,x,y,8,'255,152,70',(.2+night*.45)*v);
-      rect(c,x,y,2,2,'#ffe998',v*(.6+.4*night));
+    if(evening){
+      for(const [x,y,p] of lights){
+        const v=clamp((Math.sin(t*.54+p+x)+.2)*1.6);
+        rect(c,x,y-(x-1167)*.13,3,2,'#ffda8c',v*(.56+night*.4));
+      }
+      for(const [x,h,p] of lamps){
+        const y=x>1090?317+.000258*(1453-x)**2-5:335+h*16;
+        const v=.5+.5*Math.sin(p+t*1.8);
+        if(h<.3)glow(c,x,y,8,'255,152,70',(.2+night*.45)*v);
+        rect(c,x,y,2,2,'#ffe998',v*(.6+.4*night));
+      }
     }
     train(c,t);
     for(const [x,y,p,size,speed] of reflections){
       const v=.5+.5*Math.sin(t*speed*2.35+p);
-      const color=night>.55&&x>810&&x<945?'#c7c9ff':x>985&&x<1080?'#82baff':p<2?'#ff9262':'#ffe395';
+      const color=!evening||!clear?'#e3f7ff':night>.55&&x>810&&x<945?'#c7c9ff':x>985&&x<1080?'#82baff':p<2?'#ff9262':'#ffe395';
       const a=(1-(y-370)/157)*clamp((x-525)/165);
       rect(c,x+Math.cos(t*speed+p)*6,y,size*v+1,1+p%1,color,a*v*.77);
       if(p<.48&&v>.76)sparkle(c,x,y,3,(v-.76)*3*a,color);
@@ -170,6 +172,7 @@
         }
       }
     }
+    boston.precipitation(c,t,map);
   }
   // Each project cover is one square from the three-panel illustration.
   function monitor(c,t){
@@ -247,6 +250,7 @@
     if(cityLayer){
       const cover=style.backgroundSize.includes('cover');
       const ratio=Math.max(w/1452,h/484);
+      view.width=w;
       view.sx=cover?ratio:w/1452;view.sy=cover?ratio:h/484;
       const align=str=>parseFloat(str.split(',').pop())/100;
       view.x=(w-1452*view.sx)*align(style.backgroundPositionX);
@@ -277,10 +281,6 @@
     if(now-last>=1000/26){
       const dt=Math.min(.08,(now-last)/1000);
       last=now;seconds+=dt;
-      if(night!==target){
-        night=target?Math.min(1,night+dt*.85):Math.max(0,night-dt*.85);
-        scene.style.setProperty('--night',night);
-      }
       for(const layer of surfaces.values())if(layer.inView)render(layer);
     }
     request();
@@ -316,16 +316,23 @@
   function label(button,txt){
     button.hidden=false;button.title=txt;button.setAttribute('aria-label',txt);
   }
-  function setSky(){
-    hero.classList.toggle('after-dark',!!target);
-    label(skySwitch,target?'Switch to sunset':'Switch to night');
-    skySwitch.querySelector('span').textContent=target?'Sunset':'Night';
-    if(paused||night===target||!surfaces.get(scene).inView){
-      night=target;scene.style.setProperty('--night',night);render(surfaces.get(scene));
+  let oldScene=null;
+  boston.onChange(()=>{
+    const layer=surfaces.get(scene);
+    if(!layer)return;
+    oldScene?.remove();
+    if(!paused&&!reduced.matches&&layer.inView&&scene.animate){
+      const copy=scene.cloneNode(true);
+      copy.querySelector('canvas').getContext('2d').drawImage(sky,0,0);
+      scene.after(copy);
+      oldScene=copy;
+      const fade=copy.animate([{opacity:1},{opacity:0}],{duration:520,easing:'ease-in-out'});
+      fade.onfinish=fade.oncancel=()=>{copy.remove();if(oldScene===copy)oldScene=null};
     }
+    scene.style.setProperty('--night',boston.state.phase==='night'?1:0);
+    render(layer);
     request();
-  }
-  skySwitch.onclick=()=>{target=1-target;save('night',target);setSky()};
+  });
   function setMotion(){
     html.classList.toggle('still',paused);
     html.classList.toggle('moving',!paused);
@@ -334,7 +341,7 @@
       cancelAnimationFrame(frame);frame=0;
       for(const anim of document.getAnimations())if(anim.id==='scene-entry')anim.finish();
       // Keep the skyline frozen on its current frame when a visitor pauses.
-      if(night!==target)setSky();
+      oldScene?.remove();
     }else request();
     scrollUpdate();
   }
@@ -385,7 +392,7 @@
     hero.classList.add('intro-ready');
     setTimeout(()=>hero.classList.remove('intro-ready'),1150);
   }
-  setSky();setMotion();
+  setMotion();
 
   // Play only on entry. Content is visible even if scripts or observers are blocked.
   function arrive(el,delay=0){

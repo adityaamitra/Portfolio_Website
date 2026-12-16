@@ -122,11 +122,22 @@
    </div>
    <div class="scene-controls">
     <div class="local"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>Boston, MA <span>·</span> <time id="boston">ET</time></div>
-    <button id="change-sky" hidden title="Switch to night" aria-label="Switch to night">
-     <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14.4A9 9 0 0 1 9.6 3.2a9.1 9.1 0 1 0 11.2 11.2Z"/><path d="M17 3v5m-2.5-2.5h5"/></svg>
-     <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
-     <span>Night</span>
+    <button type="button" id="change-sky" hidden aria-controls="scene-menu" aria-expanded="false">
+      <span id="weather-glyph" aria-hidden="true"></span><span id="sky-label">Scene</span>
+      <svg class="caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
     </button>
+    <section id="scene-menu" aria-labelledby="sky-heading" hidden>
+      <div class="sky-title">
+       <h2 id="sky-heading">Boston skyline</h2>
+       <button type="button" id="sky-close" aria-label="Close skyline settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </div>
+      <p id="conditions" aria-live="polite"></p>
+      <div class="choices-label">Time of day</div>
+      <div class="sky-options time-options" role="group" aria-label="Time of day"></div>
+      <div class="choices-label">Weather</div>
+      <div class="sky-options weather-options" role="group" aria-label="Weather"></div>
+      <div class="sky-credit"><a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Weather by Open-Meteo</a><button type="button" id="sky-live">Use live Boston</button></div>
+    </section>
     <button id="change-motion" hidden aria-label="Pause animations" title="Pause animations">
      <svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14m8-14v14"/></svg>
      <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l13-8Z"/></svg>
@@ -348,5 +359,6 @@
 <script src="/extras.js"></script>
 <script src="/portfolio.js"></script>
 <script src="/github.js"></script>
+<script src="/boston.js"></script>
 <script src="/motion.js"></script>
 </body></html>
