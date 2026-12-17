@@ -10,6 +10,22 @@
 <link rel="icon" href="/favicon-32.png?v=2" type="image/png" sizes="32x32" />
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" sizes="any" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" sizes="180x180" />
+
+<!-- Vercel Web Analytics. Cookieless, no personal data, skipped on localhost so the
+     dev console stays clean. Enable it once in the Vercel project dashboard, which is
+     what creates this route. If it ever 404s, the dashboard shows the project's own
+     script path and this src should be changed to match. -->
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  (function () {
+    var h = location.hostname;
+    if (h === 'localhost' || h === '127.0.0.1' || h === '' || h.endsWith('.local')) return;
+    var s = document.createElement('script');
+    s.defer = true;
+    s.src = '/_vercel/insights/script.js';
+    document.head.appendChild(s);
+  })();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
